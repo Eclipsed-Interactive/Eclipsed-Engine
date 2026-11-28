@@ -224,8 +224,8 @@ void Eclipse::Editor::SceneView::SpriteSelector()
 	Graphics::IRenderer& Renderer = Graphics::RendererManager::GetRenderer();
 	
 	Graphics::IGraphicsDevice* device = Renderer.GetDevice();
-	device->BindFrameBuffer(sceneBuffer.frameBufferIndex);
-	device->Clear();
+	device->BindFrameBuffer(PixelPickingSceneBuffer.frameBufferIndex);
+	device->ClearIntegerFrameBuffer();
 
 	EditorBuffer* editorBuffer;
 	Graphics::IGraphicsBuffer* buffer = Renderer.GetGraphicsBuffer();
@@ -245,9 +245,10 @@ void Eclipse::Editor::SceneView::SpriteSelector()
 	Math::Vector2i MousePosition = GetSceneViewMousePosition();
 	MousePosition.y = myWindowSize.y - MousePosition.y;
 
-	Math::Vector4ui colorValue = device->ReadPixelOnFrameBuffer(0, MousePosition);
+	int Color = -1;
+	device->ReadPixelOnFrameBuffer(MousePosition, &Color);
 	// The pick buffer holds the gameobject's small editor pick id, map it back to the gameobject GUID.
-	const unsigned pickedPickID = colorValue.x + colorValue.y * 256 + colorValue.z * 256 * 256;
+	const unsigned pickedPickID = Color;
 
 	GameObjectID pickedID{};
 	if (pickedPickID)
@@ -337,8 +338,12 @@ void Eclipse::Editor::SceneView::CheckNChangeSceneImageDimension()
 	Eclipse::Graphics::IGraphicsDevice* device = Graphics::RendererManager::GetRenderer().GetDevice();
 	if (myWindowSize.x != myLastWindowResolution.x || myWindowSize.y != myLastWindowResolution.y)
 	{
-		device->BindTexture(sceneBuffer.textureIndex);
-		device->ChangeImageDimensions(myWindowSize);
+		device->BindTexture(SceneBuffer.textureIndex);
+		device->ChangeImageDimensions(myWindowSize, Graphics::Eclipsed_FrameBufferColorType_RGB, Graphics::Eclipsed_FrameBufferColor_RGB, Graphics::Eclipsed_FrameBufferType_UNSIGNED_BYTE);
+		device->BindTexture(0);
+
+		device->BindTexture(PixelPickingSceneBuffer.textureIndex);
+		device->ChangeImageDimensions(myWindowSize, Graphics::Eclipsed_FrameBufferColorType_R32I, Graphics::Eclipsed_FrameBufferColor_RED_INTEGER, Graphics::Eclipsed_FrameBufferType_INT);
 		device->BindTexture(0);
 	}
 
@@ -421,7 +426,7 @@ void Eclipse::Editor::SceneView::RenderSceneView()
 {
 	Eclipse::Graphics::IGraphicsDevice* device = Graphics::RendererManager::GetRenderer().GetDevice();
 
-	device->BindFrameBuffer(sceneBuffer.frameBufferIndex);
+	device->BindFrameBuffer(SceneBuffer.frameBufferIndex);
 	device->Clear(Graphics::ClearFlags::Color, ClearColor);
 
 	Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
@@ -501,7 +506,7 @@ void Eclipse::Editor::SceneView::Draw()
 
 
 	CheckNChangeSceneImageDimension();
-	ImGui::Image(sceneBuffer.textureIndex, ImVec2(myWindowSize.x, myWindowSize.y), ImVec2(0, 1), ImVec2(1, 0));
+	ImGui::Image(SceneBuffer.textureIndex, ImVec2(myWindowSize.x, myWindowSize.y), ImVec2(0, 1), ImVec2(1, 0));
 
 	CheckDragNDrop();
 
@@ -510,8 +515,10 @@ void Eclipse::Editor::SceneView::Draw()
 
 void Eclipse::Editor::SceneView::InitSceneBuffer()
 {
-	auto device = Graphics::RendererManager::GetRenderer().GetDevice();
-	sceneBuffer = device->CreateFrameBuffer();
+	Graphics::IGraphicsDevice* device = Graphics::RendererManager::GetRenderer().GetDevice();
+	
+	SceneBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_BILINEAR, Eclipse::Graphics::Eclipsed_FrameBufferColorType_RGB, Eclipse::Graphics::Eclipsed_FrameBufferColor_RGB, Eclipse::Graphics::Eclipsed_FrameBufferType_UNSIGNED_BYTE);
+	PixelPickingSceneBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_POINT, Eclipse::Graphics::Eclipsed_FrameBufferColorType_R32I, Eclipse::Graphics::Eclipsed_FrameBufferColor_RED_INTEGER, Eclipse::Graphics::Eclipsed_FrameBufferType_INT);
 }
 
 void Eclipse::Editor::SceneView::InitSelectedObjectShader()

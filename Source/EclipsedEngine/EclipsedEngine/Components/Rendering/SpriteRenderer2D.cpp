@@ -176,8 +176,16 @@ namespace Eclipse
 		if (!gameObject->transform)
 			return;
 
-		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
-		commandListManager->GetSpriteCommandList().Enqueue<RenderSprite2DCommand>(this);
+		if (gameObject->GetIsStatic())
+		{
+			Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
+			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &mySprite, gameObject->GetPickID());
+		}
+		else
+		{
+			Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
+			commandListManager->GetSpriteCommandList().Enqueue<RenderSprite2DCommand>(this);
+		}
 	}
 
 	void SpriteRenderer2D::Draw(unsigned aProgramID)
@@ -190,22 +198,13 @@ namespace Eclipse
 
 		if (!IsInFrustum)
 			return;
-
-		if (gameObject->GetIsStatic())
-		{
-			Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
-			Math::Color color = Math::Color(gameObject->myPixelPickColor.x, gameObject->myPixelPickColor.y, gameObject->myPixelPickColor.z, gameObject->myPixelPickColor.w);
-			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &mySprite, color.GetHexValue());
-
-			return;
-		}
 		
 
 		auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
 
 #ifdef ECL_EDITOR
 		if (editorBuffer->PixelPicking)
-			editorBuffer->PixelPickColor = gameObject->myPixelPickColor;
+			editorBuffer->PixelPickColor = gameObject->GetPickID();
 
 		buffer->SetOrCreateBuffer(Graphics::GraphicsBufferEnum::g_EditorBuffer, 35);
 

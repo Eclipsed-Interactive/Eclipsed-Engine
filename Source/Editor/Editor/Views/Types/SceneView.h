@@ -70,7 +70,8 @@ namespace Eclipse::Editor
 		unsigned mySelectedSpriteHighlightProgram;
 
 	private:
-		Graphics::FrameBuffer sceneBuffer;
+		Graphics::FrameBuffer SceneBuffer;
+		Graphics::FrameBuffer PixelPickingSceneBuffer;
 		Math::Color ClearColor = { 0.2f, 0.2f, 0.2f, 1.f };
 
 	private:

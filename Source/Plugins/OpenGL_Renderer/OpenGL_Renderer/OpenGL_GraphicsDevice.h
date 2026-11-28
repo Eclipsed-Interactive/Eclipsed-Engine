@@ -14,15 +14,18 @@ namespace Eclipse::Graphics::OpenGL
 			unsigned char stencil = 0	
 		) override;
 
+		void ClearIntegerFrameBuffer() override;
+
 		void BindFrameBuffer(unsigned aFrameBuffer) override;
 
-		FrameBuffer CreateFrameBuffer(bool aFloatFormat) override;
+		FrameBuffer CreateFrameBuffer(Eclipsed_FrameBufferFiltering aBufferFiltering, Eclipsed_FrameBufferColorType aBufferColorType, Eclipsed_FrameBufferColor aBufferColor, Eclipsed_FrameBufferType aBufferType) override;
 
 		void SetViewport(const Math::Vector2ui& size, const Math::Vector2ui& pos = { 0, 0 }) override;
 
-		void ChangeImageDimensions(Math::Vector2f size, bool aFloatFormat) override;
+		void ChangeImageDimensions(Math::Vector2f size, Eclipsed_FrameBufferColorType aBufferColorType, Eclipsed_FrameBufferColor aBufferColor, Eclipsed_FrameBufferType aBufferType) override;
 
-		Math::Vector4ui ReadPixelOnFrameBuffer(int aFrameBuffer, const Math::Vector2ui& Position, const Math::Vector2f& Size = { 1, 1 }) override;
+		void ReadPixelOnFrameBuffer(const Math::Vector2ui& Position, Math::Vector4ub* Color) override;
+		void ReadPixelOnFrameBuffer(const Math::Vector2ui& Position, int* Color) override;
 
 	public:
 		Sprite* CreateSprite() override;

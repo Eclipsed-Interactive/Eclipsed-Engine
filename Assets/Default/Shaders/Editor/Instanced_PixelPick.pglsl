@@ -11,12 +11,12 @@ layout(std140, binding=5) uniform MaterialBuffer
 
 // Ins
 in vec2 outTexCoord;
-in vec4 OutPixelPickColor;
+in int OutPixelPickColor;
 
 // Outs
-out vec4 frag_colour;
+out int PickColor;
 
-void main() 
+void main()
 {
    vec2 modifiedUV = vec2(
       spriteRect.x + outTexCoord.x * spriteRect.z,
@@ -25,7 +25,7 @@ void main()
    
    float textureAlbedo = texture(albedo, modifiedUV).a * color.a;
    if(textureAlbedo < 0.15)
-      frag_colour = vec4(0);
+      PickColor = 0;
    else
-      frag_colour = OutPixelPickColor;
+      PickColor = OutPixelPickColor;
 }

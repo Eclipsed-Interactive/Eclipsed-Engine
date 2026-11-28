@@ -92,10 +92,7 @@ namespace Eclipse::Graphics::OpenGL
 
 			PixelPickMaterial.Bind();
 			if (FirstRenderObject.Sprite->IsReady())
-				FirstRenderObject.Sprite->Bind();
-
-			buffer->SetOrCreateBuffer(Graphics::GraphicsBufferEnum::g_SpriteBuffer, 3, FirstRenderObject.SpriteBuffer);
-			
+				FirstRenderObject.Sprite->Bind();			
 
 			std::vector<Sprite::InstanceTransform> instanceTransform;
 			for (auto& RenderComponent : RenderVector)

@@ -71,7 +71,20 @@ namespace Eclipse::Graphics::OpenGL
 
 		unsigned int id = glCreateShader(glType);
 		glShaderBinary(1, &id, GL_SHADER_BINARY_FORMAT_SPIR_V, someSpirvs.data(), (int)someSpirvs.size());
+		if (GLenum err = glGetError(); err != GL_NO_ERROR)
+			printf("glShaderBinary failed: 0x%x\n", err);  // e.g. GL_INVALID_VALUE for a bad blob or size
+
 		glSpecializeShader(id, "main", 0, nullptr, nullptr);
+
+		GLint ok = GL_FALSE;
+		glGetShaderiv(id, GL_COMPILE_STATUS, &ok);
+		if (!ok) {
+			GLint len = 0;
+			glGetShaderiv(id, GL_INFO_LOG_LENGTH, &len);
+			std::string log(len > 0 ? len : 1, '\0');
+			glGetShaderInfoLog(id, len, nullptr, log.data());
+			printf("Shader specialization failed:\n%s\n", log.c_str());
+		}
 
 		return id;
 	}
@@ -83,6 +96,17 @@ namespace Eclipse::Graphics::OpenGL
 		if(vs) glAttachShader(program, *vs);
 		if(ps) glAttachShader(program, *ps);
 		glLinkProgram(program);
+
+		GLint linked = GL_FALSE;
+		glGetProgramiv(program, GL_LINK_STATUS, &linked);
+		if (!linked) {
+			GLint len = 0;
+			glGetProgramiv(program, GL_INFO_LOG_LENGTH, &len);
+			std::string log(len > 0 ? len : 1, '\0');
+			glGetProgramInfoLog(program, len, nullptr, log.data());
+
+			throw;
+		}
 
 		if (vs) glDetachShader(program, *vs);
 		if (ps) glDetachShader(program, *ps);
@@ -116,39 +140,36 @@ namespace Eclipse::Graphics::OpenGL
 		glClear(mask);
 	}
 
+	void OpenGL_GraphicsDevice::ClearIntegerFrameBuffer()
+	{
+		GLint ZeroClearColor[] = {0, 0, 0, 0};
+		glClearBufferiv(GL_COLOR, 0, ZeroClearColor);
+	}
+
 	void OpenGL_GraphicsDevice::BindFrameBuffer(unsigned aFrameBuffer)
 	{
 		glBindFramebuffer(GL_FRAMEBUFFER, aFrameBuffer);
 	}
 
-	FrameBuffer OpenGL_GraphicsDevice::CreateFrameBuffer(bool aFloatFormat)
+	FrameBuffer OpenGL_GraphicsDevice::CreateFrameBuffer(Eclipsed_FrameBufferFiltering aBufferFiltering, Eclipsed_FrameBufferColorType aBufferColorType, Eclipsed_FrameBufferColor aBufferColor, Eclipsed_FrameBufferType aBufferType)
 	{
 		FrameBuffer buf;
-
-		glGenFramebuffers(1, &buf.frameBufferIndex);
-		glBindFramebuffer(GL_FRAMEBUFFER, buf.frameBufferIndex);
 
 		glGenTextures(1, &buf.textureIndex);
 		glBindTexture(GL_TEXTURE_2D, buf.textureIndex);
 
-
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, aBufferFiltering);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, aBufferFiltering);
 
-		{
-			if (aFloatFormat)
-				glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB16F, 1920, 1080, 0, GL_RGB, GL_FLOAT, NULL);
-			else
-				glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 1920, 1080, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
-		}
+		glTexImage2D(GL_TEXTURE_2D, 0, aBufferColorType, 1920, 1080, 0, aBufferColor, aBufferType, NULL);
 
+		glGenFramebuffers(1, &buf.frameBufferIndex);
+		glBindFramebuffer(GL_FRAMEBUFFER, buf.frameBufferIndex);
 
-		//glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 1920, 1080, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
-
-		glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, buf.textureIndex, 0);
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, buf.textureIndex, 0);
 
 		return buf;
 	}
@@ -158,26 +179,49 @@ namespace Eclipse::Graphics::OpenGL
 		glViewport(pos.x, pos.y, size.x, size.y);
 	}
 
-	void OpenGL_GraphicsDevice::ChangeImageDimensions(Math::Vector2f size, bool aFloatFormat)
+	void OpenGL_GraphicsDevice::ChangeImageDimensions(Math::Vector2f size, Eclipsed_FrameBufferColorType aBufferColorType, Eclipsed_FrameBufferColor aBufferColor, Eclipsed_FrameBufferType aBufferType)
 	{
-		if (aFloatFormat)
-			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, size.x, size.y, 0, GL_RGBA, GL_FLOAT, NULL);
-		else
-			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, size.x, size.y, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+		glTexImage2D(GL_TEXTURE_2D, 0, aBufferColorType, size.x, size.y, 0, aBufferColor, aBufferType, NULL);
 
 		//glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, size.x, size.y, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
 	}
 
-	Math::Vector4ui OpenGL_GraphicsDevice::ReadPixelOnFrameBuffer(int aFrameBuffer, const Math::Vector2ui& Position, const Math::Vector2f& Size)
+	void OpenGL_GraphicsDevice::ReadPixelOnFrameBuffer(const Math::Vector2ui& Position, Math::Vector4ub* Color)
 	{
-		//glBindFramebuffer(GL_READ_FRAMEBUFFER, aFrameBuffer);
-
+		glReadBuffer(GL_COLOR_ATTACHMENT0);
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
-		unsigned char data[4];
-		glReadPixels(Position.x, Position.y, Size.x, Size.y, GL_RGBA, GL_UNSIGNED_BYTE, data);
+		glReadPixels(Position.x, Position.y, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, &Color);
+	}
 
-		return Math::Vector4ui(data[0], data[1], data[2], data[3]);
+	void OpenGL_GraphicsDevice::ReadPixelOnFrameBuffer(const Math::Vector2ui& Position, int* Color)
+	{
+		glReadBuffer(GL_COLOR_ATTACHMENT0);
+		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
+		glReadPixels(Position.x, Position.y, 1, 1, GL_RED_INTEGER, GL_INT, Color);
+
+		GLenum status = glCheckFramebufferStatus(GL_READ_FRAMEBUFFER);
+		if (status != GL_FRAMEBUFFER_COMPLETE) {
+			const char* s = "unknown";
+			switch (status) {
+			case GL_FRAMEBUFFER_UNDEFINED:                     
+				s = "UNDEFINED (framebuffer 0 has no window surface)"; break;
+			case GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT:         
+				s = "INCOMPLETE_ATTACHMENT"; break;
+			case GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT: 
+				s = "MISSING_ATTACHMENT (nothing attached)"; break;
+			case GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER:        
+				s = "INCOMPLETE_DRAW_BUFFER"; break;
+			case GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER:        
+				s = "INCOMPLETE_READ_BUFFER"; break;
+			case GL_FRAMEBUFFER_UNSUPPORTED:                   
+				s = "UNSUPPORTED (format combination)"; break;
+			case GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE:        
+				s = "INCOMPLETE_MULTISAMPLE (sample counts differ)"; break;
+			}
+			printf("Read FBO incomplete: %s (0x%x)\n", s, status);
+		}
 	}
 
 	Sprite* OpenGL_GraphicsDevice::CreateSprite()

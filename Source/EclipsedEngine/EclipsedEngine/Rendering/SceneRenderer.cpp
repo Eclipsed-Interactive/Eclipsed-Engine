@@ -49,9 +49,9 @@ namespace Eclipse::Rendering
 	{
 		Graphics::IGraphicsDevice* device = Graphics::RendererManager::GetRenderer().GetDevice();
 
-		GameFrameBuffer = device->CreateFrameBuffer(true);
-		LightsFrameBuffer = device->CreateFrameBuffer(true);
-		ShadowsFrameBuffer = device->CreateFrameBuffer(true);
+		GameFrameBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_BILINEAR, Eclipse::Graphics::Eclipsed_FrameBufferColorType_RGB16F, Eclipse::Graphics::Eclipsed_FrameBufferColor_RGB, Eclipse::Graphics::Eclipsed_FrameBufferType_FLOAT);
+		LightsFrameBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_BILINEAR, Eclipse::Graphics::Eclipsed_FrameBufferColorType_RGB16F, Eclipse::Graphics::Eclipsed_FrameBufferColor_RGB, Eclipse::Graphics::Eclipsed_FrameBufferType_FLOAT);
+		ShadowsFrameBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_BILINEAR, Eclipse::Graphics::Eclipsed_FrameBufferColorType_RGB16F, Eclipse::Graphics::Eclipsed_FrameBufferColor_RGB, Eclipse::Graphics::Eclipsed_FrameBufferType_FLOAT);
 	}
 
 	void SceneRenderer::GetMaterials()
@@ -137,13 +137,13 @@ namespace Eclipse::Rendering
 		device->SetViewport(WindowSize);
 
 		device->BindTexture(GameFrameBuffer.textureIndex);
-		device->ChangeImageDimensions(WindowSize, true);
+		device->ChangeImageDimensions(WindowSize, Graphics::Eclipsed_FrameBufferColorType_RGB16F, Graphics::Eclipsed_FrameBufferColor_RGB, Graphics::Eclipsed_FrameBufferType_FLOAT);
 
 		device->BindTexture(LightsFrameBuffer.textureIndex);
-		device->ChangeImageDimensions(WindowSize, true);
+		device->ChangeImageDimensions(WindowSize, Graphics::Eclipsed_FrameBufferColorType_RGB16F, Graphics::Eclipsed_FrameBufferColor_RGB, Graphics::Eclipsed_FrameBufferType_FLOAT);
 
 		device->BindTexture(ShadowsFrameBuffer.textureIndex);
-		device->ChangeImageDimensions(WindowSize, true);
+		device->ChangeImageDimensions(WindowSize, Graphics::Eclipsed_FrameBufferColorType_RGB16F, Graphics::Eclipsed_FrameBufferColor_RGB, Graphics::Eclipsed_FrameBufferType_FLOAT);
 
 		device->BindTexture(0);
 	}

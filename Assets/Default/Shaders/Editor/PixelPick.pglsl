@@ -10,15 +10,18 @@ layout(std140, binding=5) uniform MaterialBuffer
 
 layout(std140, binding=35) uniform EditorBuffer
 {
-   vec4 pixelPickColor;
-   int notOverrideColor;
+   int pixelPickColor;
+   int PixelPicking = 1;
+   int IsSceneView = 0;
+
+   vec2 Padding;
 };
 
 // Ins
 in vec2 outTexCoord;
 
 // Outs
-out vec4 frag_colour;
+out int PickColor;
 
 void main() 
 {
@@ -27,11 +30,9 @@ void main()
       spriteRect.y + outTexCoord.y * spriteRect.w
    );
 
-   frag_colour = vec4(pixelPickColor.rgb, 1);
-
    float textureAlbedo = texture(albedo, modifiedUV).a * color.a;
    if(textureAlbedo < 0.15)
-   {
-      frag_colour.a = 0;
-   }
+      PickColor = 0;
+   else
+      PickColor = pixelPickColor;
 }

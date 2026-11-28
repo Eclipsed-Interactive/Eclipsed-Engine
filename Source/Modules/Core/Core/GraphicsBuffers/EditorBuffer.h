@@ -8,10 +8,11 @@ namespace Eclipse
 {
     struct EditorBuffer
     {
-        Math::Vector4f PixelPickColor;
+        int PixelPickColor;
         int PixelPicking = 1;
         int IsSceneView = 0;
-        float Padding[2];
+
+        int Padding;
     };
 }
 
