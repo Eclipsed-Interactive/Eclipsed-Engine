@@ -156,6 +156,13 @@ namespace Eclipse
 
 		TransformBuffer& transformBuffer = gameObject->transform->myTransformBuffer;
 
+		IsInFrustum = Eclipse::PhysicsEngine::InclusiveCollisionCheck(MinBounds, MaxBounds, Min, Max);
+	}
+
+	void SpriteRenderer2D::RemakeFrustumBox()
+	{
+		TransformBuffer& transformBuffer = gameObject->transform->myTransformBuffer;
+
 		Math::Vector2f AbsScale(std::abs(transformBuffer.Scale.x), std::abs(transformBuffer.Scale.y));
 
 		Math::Vector2f HalfExtents = AbsScale * 0.5f * 0.01f;
@@ -168,10 +175,8 @@ namespace Eclipse
 		RotatedExtents.x = HalfExtents.x * C + HalfExtents.y * S;
 		RotatedExtents.y = HalfExtents.x * S + HalfExtents.y * C;
 
-		Math::Vector2f MinBounds = transformBuffer.Position - RotatedExtents;
-		Math::Vector2f MaxBounds = transformBuffer.Position + RotatedExtents;
-
-		IsInFrustum = Eclipse::PhysicsEngine::InclusiveCollisionCheck(MinBounds, MaxBounds, Min, Max);
+		MinBounds = transformBuffer.Position - RotatedExtents;
+		MaxBounds = transformBuffer.Position + RotatedExtents;
 	}
 
 	void SpriteRenderer2D::Render()
@@ -181,7 +186,7 @@ namespace Eclipse
 
 		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 
-		commandListManager->GetSpriteCommandList().Enqueue([this]() { CheckInFrustum(); } );
+		commandListManager->GetSpriteCommandList().Enqueue([this]() { RemakeFrustumBox(); CheckInFrustum(); });
 
 		if (!IsInFrustum)
 			return;

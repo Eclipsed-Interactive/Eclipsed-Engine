@@ -49,7 +49,8 @@ namespace Eclipse::Rendering
 	{
 		Graphics::IGraphicsDevice* device = Graphics::RendererManager::GetRenderer().GetDevice();
 
-		GameFrameBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_BILINEAR, Eclipse::Graphics::Eclipsed_FrameBufferColorType_RGB16F, Eclipse::Graphics::Eclipsed_FrameBufferColor_RGB, Eclipse::Graphics::Eclipsed_FrameBufferType_FLOAT);
+		GameFrameBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_BILINEAR, Eclipse::Graphics::Eclipsed_FrameBufferColorType_RGB, Eclipse::Graphics::Eclipsed_FrameBufferColor_RGB, Eclipse::Graphics::Eclipsed_FrameBufferType_UNSIGNED_BYTE);
+
 		LightsFrameBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_BILINEAR, Eclipse::Graphics::Eclipsed_FrameBufferColorType_RGB16F, Eclipse::Graphics::Eclipsed_FrameBufferColor_RGB, Eclipse::Graphics::Eclipsed_FrameBufferType_FLOAT);
 		ShadowsFrameBuffer = device->CreateFrameBuffer(Eclipse::Graphics::Eclipsed_FrameBufferFiltering_BILINEAR, Eclipse::Graphics::Eclipsed_FrameBufferColorType_RGB16F, Eclipse::Graphics::Eclipsed_FrameBufferColor_RGB, Eclipse::Graphics::Eclipsed_FrameBufferType_FLOAT);
 	}
@@ -81,6 +82,9 @@ namespace Eclipse::Rendering
 		device->BindFrameBuffer(GameFrameBuffer.frameBufferIndex);
 		device->Clear(Graphics::ClearFlags::Color, Camera::MainCamera->ClearColor);
 		commandListManager->GetSpriteCommandList().Execute();
+
+		Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
+		InstancedRenderer->ExecuteStaticRendering();
 	}
 
 	void SceneRenderer::RenderShadowSprites()
@@ -91,6 +95,9 @@ namespace Eclipse::Rendering
 
 		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 		commandListManager->GetSpriteCommandList().Execute();
+
+		Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
+		InstancedRenderer->ExecuteStaticRendering();
 	}
 
 	void SceneRenderer::RenderComposite()
@@ -137,7 +144,7 @@ namespace Eclipse::Rendering
 		device->SetViewport(WindowSize);
 
 		device->BindTexture(GameFrameBuffer.textureIndex);
-		device->ChangeImageDimensions(WindowSize, Graphics::Eclipsed_FrameBufferColorType_RGB16F, Graphics::Eclipsed_FrameBufferColor_RGB, Graphics::Eclipsed_FrameBufferType_FLOAT);
+		device->ChangeImageDimensions(WindowSize, Graphics::Eclipsed_FrameBufferColorType_RGB, Graphics::Eclipsed_FrameBufferColor_RGB, Graphics::Eclipsed_FrameBufferType_UNSIGNED_BYTE);
 
 		device->BindTexture(LightsFrameBuffer.textureIndex);
 		device->ChangeImageDimensions(WindowSize, Graphics::Eclipsed_FrameBufferColorType_RGB16F, Graphics::Eclipsed_FrameBufferColor_RGB, Graphics::Eclipsed_FrameBufferType_FLOAT);

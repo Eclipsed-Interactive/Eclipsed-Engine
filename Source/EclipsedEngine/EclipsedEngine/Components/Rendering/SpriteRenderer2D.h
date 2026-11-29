@@ -46,6 +46,7 @@ namespace Eclipse
         void Draw(unsigned aProgramID = 0);
 
         void CheckInFrustum();
+        void RemakeFrustumBox();
 
 
         void SetSprite(const GUID& aGuid);
@@ -94,6 +95,9 @@ namespace Eclipse
         Graphics::IGraphicsDevice* graphicsDevice;
 
         bool IsInFrustum = true;
+
+        Math::Vector2f MinBounds;
+        Math::Vector2f MaxBounds;
 
     private:
         [[SerializeField, OnChange(OnChangeSprite)]]
