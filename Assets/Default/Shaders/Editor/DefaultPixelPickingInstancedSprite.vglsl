@@ -11,7 +11,7 @@ layout(location = 5) in int PixelPickColor;
 
 // Outs
 layout(location = 0) out vec2 outTexCoord;
-layout(location = 1) out int OutPixelPickColor;
+layout(location = 1) flat out int OutPixelPickColor;
 
 layout(std140, binding = 0) uniform CameraBuffer
 {

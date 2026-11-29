@@ -10,11 +10,11 @@ layout(std140, binding=5) uniform MaterialBuffer
 
 
 // Ins
-in vec2 outTexCoord;
-in int OutPixelPickColor;
+layout(location=0) in vec2 outTexCoord;
+layout(location=1) flat in int OutPixelPickColor;
 
 // Outs
-out int PickColor;
+layout(location=0) out int PickColor;
 
 void main()
 {

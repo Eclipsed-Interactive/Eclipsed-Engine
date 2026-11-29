@@ -11,17 +11,17 @@ layout(std140, binding=5) uniform MaterialBuffer
 layout(std140, binding=35) uniform EditorBuffer
 {
    int pixelPickColor;
-   int PixelPicking = 1;
-   int IsSceneView = 0;
+   int PixelPicking;
+   int IsSceneView;
 
    int Padding;
 };
 
 // Ins
-in vec2 outTexCoord;
+layout(location=0) in vec2 outTexCoord;
 
 // Outs
-out int PickColor;
+layout(location=0) out int PickColor;
 
 void main() 
 {
