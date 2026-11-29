@@ -29,6 +29,9 @@ namespace Eclipse::Graphics
 		MaterialBuffer* MaterialBuffer;
 		Texture* Sprite;
 
+		bool* IsInFrustumGame;
+		bool* IsInFrustumScene;
+
 		Sprite::InstanceTransform InstanceTransform;
 	};
 
@@ -36,7 +39,7 @@ namespace Eclipse::Graphics
 	{
 	public:
 		virtual void Init() = 0;
-		virtual void AddRenderObject(TransformBuffer* aTransformBuffer, SpriteBuffer* aSpriteBuffer, MaterialBuffer* aMaterial, Texture* aSprite, int PixelPickMaterial) = 0;
+		virtual void AddRenderObject(TransformBuffer* aTransformBuffer, SpriteBuffer* aSpriteBuffer, MaterialBuffer* aMaterial, Texture* aSprite, int PixelPickColor, bool* IsInFrustumGame, bool* IsInFrustumScene) = 0;
 		virtual void ExecuteStaticRendering() = 0;
 		virtual void ExecutePixelPickingStaticRendering() = 0;
 		void ClearList()

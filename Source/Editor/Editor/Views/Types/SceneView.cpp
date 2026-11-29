@@ -152,8 +152,21 @@ void Eclipse::Editor::SceneView::SpriteDragging()
 	Math::Vector2f mouseDeltaECL = Math::Vector2f(mouseDragdelta.x / Dividend.y, -mouseDragdelta.y / (Dividend.x / ResolutionRatio)) * (1.f / myInspectorScale);
 
 	GameObjectID currentGO = SelectionContext::GetCurrentData<GameObjectTarget>();
+	GameObject* go = ComponentManager::GetGameObject(currentGO);
 
-	mySpriteMoveVector += mouseDeltaECL;
+	Transform2D* transform = go->transform;
+
+	Math::Vector2f RotatedExtents = mouseDeltaECL;
+	if (go->GetParent())
+	{
+		float Radians = go->GetParent()->transform->GetRotation();
+		Math::Vector3f Position(mouseDeltaECL.x, mouseDeltaECL.y, 1);
+		Position = Position * Math::Matrix3x3f::CreateRotation(Radians);
+
+		RotatedExtents = Math::Vector2f(Position.x, Position.y);
+	}
+
+	mySpriteMoveVector += RotatedExtents;
 
 	Math::Vector2f positionSnappPosition = mySpriteMoveVector;
 	if (myIsSnapping)
@@ -163,7 +176,6 @@ void Eclipse::Editor::SceneView::SpriteDragging()
 		positionSnappPosition = { roundX, roundY };
 	}
 
-	Transform2D* transform = ComponentManager::GetComponent<Transform2D>(currentGO);
 	if (transform)
 	{
 		transform->SetPosition(mySpriteMouseDownPosition + positionSnappPosition);

@@ -156,7 +156,16 @@ namespace Eclipse
 
 		TransformBuffer& transformBuffer = gameObject->transform->myTransformBuffer;
 
-		IsInFrustum = Eclipse::PhysicsEngine::InclusiveCollisionCheck(MinBounds, MaxBounds, Min, Max);
+#ifdef ECL_EDITOR
+		EditorBuffer* editorBuffer = nullptr;
+		buffer->GetBuffer(Graphics::GraphicsBufferEnum::g_EditorBuffer, editorBuffer);
+		if (editorBuffer->IsSceneView)
+			IsInFrustumScene = Eclipse::PhysicsEngine::InclusiveCollisionCheck(MinBounds, MaxBounds, Min, Max);
+		else
+			IsInFrustumGame = Eclipse::PhysicsEngine::InclusiveCollisionCheck(MinBounds, MaxBounds, Min, Max);
+#else
+		IsInFrustumGame = Eclipse::PhysicsEngine::InclusiveCollisionCheck(MinBounds, MaxBounds, Min, Max);
+#endif
 	}
 
 	void SpriteRenderer2D::RemakeFrustumBox()
@@ -177,6 +186,8 @@ namespace Eclipse
 
 		MinBounds = transformBuffer.Position - RotatedExtents;
 		MaxBounds = transformBuffer.Position + RotatedExtents;
+
+		DebugDrawer::DrawSquareMinMax(MinBounds, MaxBounds);
 	}
 
 	void SpriteRenderer2D::Render()
@@ -188,13 +199,10 @@ namespace Eclipse
 
 		commandListManager->GetSpriteCommandList().Enqueue([this]() { RemakeFrustumBox(); CheckInFrustum(); });
 
-		if (!IsInFrustum)
-			return;
-
 		if (gameObject->GetIsStatic())
 		{
 			Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
-			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &mySprite, gameObject->GetPickID());
+			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &mySprite, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene);
 		}
 		else
 		{
@@ -207,7 +215,26 @@ namespace Eclipse
 		if (!hasMaterial || IsDeleted)
 			return;
 
+
 		auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
+		
+#ifdef ECL_EDITOR
+		EditorBuffer* editorBuffer = nullptr;
+		buffer->GetBuffer(Graphics::GraphicsBufferEnum::g_EditorBuffer, editorBuffer);
+		if (editorBuffer->IsSceneView)
+		{
+			if (!IsInFrustumScene)
+				return;
+		}
+		else
+		{
+			if (!IsInFrustumGame)
+				return;
+		}
+#else
+		if (!IsInFrustumGame)
+			return;
+#endif
 
 #ifdef ECL_EDITOR
 		if (editorBuffer->PixelPicking)

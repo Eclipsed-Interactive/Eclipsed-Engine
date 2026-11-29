@@ -94,7 +94,8 @@ namespace Eclipse
         class EditorBuffer* editorBuffer;
         Graphics::IGraphicsDevice* graphicsDevice;
 
-        bool IsInFrustum = true;
+        bool IsInFrustumGame = true;
+        bool IsInFrustumScene = true;
 
         Math::Vector2f MinBounds;
         Math::Vector2f MaxBounds;

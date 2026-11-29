@@ -17,13 +17,13 @@ namespace Eclipse::Graphics::OpenGL
 		//myInstanceMaterial = Assets::AssetManager::LoadDefault<Assets::Material>(Assets::DefaultAssetType::MATERIAL_2D_INSTANCE_SPRITE);
 	}
 
-	void OpenGL_InstancedRenderer::AddRenderObject(TransformBuffer* aTransformBuffer, SpriteBuffer* aSpriteBuffer, MaterialBuffer* aMaterialBuffer, Texture* aSprite, int PixelPickMaterial)
+	void OpenGL_InstancedRenderer::AddRenderObject(TransformBuffer* aTransformBuffer, SpriteBuffer* aSpriteBuffer, MaterialBuffer* aMaterialBuffer, Texture* aSprite, int PixelPickColor, bool* IsInFrustumGame, bool* IsInFrustumScene)
 	{
 		Sprite::InstanceTransform transform;
 		transform.Position = aTransformBuffer->Position;
 		transform.Scale = aTransformBuffer->Scale;
 		transform.Rotation = aTransformBuffer->Rotation;
-		transform.PixelPickColor = PixelPickMaterial;
+		transform.PixelPickColor = PixelPickColor;
 
 		GUID AssetID = {0};
 
@@ -35,6 +35,8 @@ namespace Eclipse::Graphics::OpenGL
 		object.SpriteBuffer = aSpriteBuffer;
 		object.MaterialBuffer = aMaterialBuffer;
 		object.Sprite = aSprite;
+		object.IsInFrustumGame = IsInFrustumGame;
+		object.IsInFrustumScene = IsInFrustumScene;
 		object.InstanceTransform = transform;
 	}
 
@@ -62,7 +64,28 @@ namespace Eclipse::Graphics::OpenGL
 
 			std::vector<Sprite::InstanceTransform> instanceTransform;
 			for (auto& RenderComponent : RenderVector)
+			{
+#ifdef ECL_EDITOR
+				auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
+				EditorBuffer* editorBuffer = nullptr;
+				buffer->GetBuffer(Graphics::GraphicsBufferEnum::g_EditorBuffer, editorBuffer);
+				if (editorBuffer->IsSceneView)
+				{
+					if (!(*RenderComponent.IsInFrustumScene))
+						continue;
+				}
+				else
+				{
+					if (!(*RenderComponent.IsInFrustumGame))
+						continue;
+				}
+#else
+				if (!(*RenderComponent.IsInFrustumGame))
+					continue;
+#endif
+
 				instanceTransform.emplace_back(RenderComponent.InstanceTransform);
+			}
 
 			Graphics::IRenderer& renderer = Graphics::RendererManager::GetRenderer();
 
