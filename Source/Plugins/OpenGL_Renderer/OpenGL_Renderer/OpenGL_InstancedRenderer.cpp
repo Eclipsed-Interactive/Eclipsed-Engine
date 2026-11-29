@@ -94,6 +94,8 @@ namespace Eclipse::Graphics::OpenGL
 			if (FirstRenderObject.Sprite->IsReady())
 				FirstRenderObject.Sprite->Bind();			
 
+			buffer->SetOrCreateBuffer(Graphics::GraphicsBufferEnum::g_MaterialBuffer, 5, FirstRenderObject.MaterialBuffer);
+
 			std::vector<Sprite::InstanceTransform> instanceTransform;
 			for (auto& RenderComponent : RenderVector)
 				instanceTransform.emplace_back(RenderComponent.InstanceTransform);

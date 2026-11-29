@@ -141,6 +141,9 @@ namespace Eclipse
 
 	void SpriteRenderer2D::CheckInFrustum()
 	{
+		if (RenderingFrozen)
+			return;
+
 		auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
 		CameraBuffer* cameraBuffer = nullptr;
 		buffer->GetBuffer(Graphics::GraphicsBufferEnum::g_CameraBuffer, cameraBuffer);
@@ -176,6 +179,13 @@ namespace Eclipse
 		if (!gameObject->transform)
 			return;
 
+		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
+
+		commandListManager->GetSpriteCommandList().Enqueue([this]() { CheckInFrustum(); } );
+
+		if (!IsInFrustum)
+			return;
+
 		if (gameObject->GetIsStatic())
 		{
 			Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
@@ -183,7 +193,6 @@ namespace Eclipse
 		}
 		else
 		{
-			Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 			commandListManager->GetSpriteCommandList().Enqueue<RenderSprite2DCommand>(this);
 		}
 	}
@@ -192,13 +201,6 @@ namespace Eclipse
 	{
 		if (!hasMaterial || IsDeleted)
 			return;
-
-		if (!RenderingFrozen)
-			CheckInFrustum();
-
-		if (!IsInFrustum)
-			return;
-		
 
 		auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
 
