@@ -3,9 +3,11 @@
 #include <unordered_map>
 #include "Core/GUID.h"
 
+#include "AssetSystem.Core.hpp"
+
 namespace Eclipse::AssetSystem
 {
-	class AssetDeletionQueue
+	class ASSETSYSTEM_API AssetDeletionQueue
 	{
 	public:
 		static void MarkForDelete(GUID guid);

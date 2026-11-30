@@ -8,7 +8,11 @@ namespace Eclipse
 	Texture::Texture(AssetSystem::AssetData* aData, GUID aGuid)
 		: myGuid(aGuid), myData(reinterpret_cast<AssetSystem::TextureData*>(aData))
 	{
+		if(myData) myData->IncreaseRefCount();
 	}
+
+	ASSET_ASSIGNMENT_OPERATORS_IMPL(Texture);
+
 
 	bool Texture::IsReady() const
 	{

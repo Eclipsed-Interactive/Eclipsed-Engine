@@ -6,6 +6,8 @@
 
 #include "AssetSystem.Core.hpp"
 
+#include "AssetSystem/AssetMacros.hpp"
+
 namespace Eclipse
 {
 	namespace AssetSystem
@@ -17,8 +19,10 @@ namespace Eclipse
 	class ASSETSYSTEM_API Texture
 	{
 	public:
-		Texture() = default;
 		Texture(AssetSystem::AssetData* aData, GUID aGuid);
+
+		ASSET_ASSIGNMENT_OPERATORS_DECL(Texture);
+
 
 	public:
 		constexpr static unsigned int Magic = 'ETEX';

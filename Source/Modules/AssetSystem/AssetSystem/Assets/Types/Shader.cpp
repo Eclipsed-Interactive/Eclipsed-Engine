@@ -4,9 +4,12 @@
 
 namespace Eclipse
 {
+	ASSET_ASSIGNMENT_OPERATORS_IMPL(Shader);
+
 	Shader::Shader(AssetSystem::AssetData* aData, GUID aGuid)
 		: myGuid(aGuid), myData(reinterpret_cast<AssetSystem::ShaderData*>(aData))
 	{
+		myData->IncreaseRefCount();
 	}
 	
 	unsigned int Shader::ShaderID() const

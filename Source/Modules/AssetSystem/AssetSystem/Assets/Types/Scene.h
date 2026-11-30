@@ -5,6 +5,7 @@
 #include "Core/Math/RectSizePos.h"
 
 #include "AssetSystem.Core.hpp"
+#include "AssetSystem/AssetMacros.hpp"
 
 namespace Eclipse
 {
@@ -17,8 +18,8 @@ namespace Eclipse
 	class ASSETSYSTEM_API Scene
 	{
 	public:
-		Scene() = default;
 		Scene(AssetSystem::AssetData* aData, GUID aGuid);
+		ASSET_ASSIGNMENT_OPERATORS_DECL(Scene);
 
 	public:
 		constexpr static unsigned int Magic = 'ESCE';

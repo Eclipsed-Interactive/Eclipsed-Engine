@@ -10,6 +10,16 @@
 
 namespace Eclipse::AssetSystem
 {
+	void ShaderLoader::Delete(AssetData* data)const
+	{
+		if (!data) return;
+
+		ShaderData* tex = static_cast<ShaderData*>(data);
+		delete tex;
+
+		tex = nullptr;
+	}
+
 	bool ShaderLoader::Load(ArtifactReader& aReader, AssetData* aData) const
 	{
 		ShaderData* shader = static_cast<ShaderData*>(aData);

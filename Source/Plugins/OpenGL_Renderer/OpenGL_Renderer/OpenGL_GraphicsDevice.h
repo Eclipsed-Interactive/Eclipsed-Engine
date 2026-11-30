@@ -42,6 +42,7 @@ namespace Eclipse::Graphics::OpenGL
 		unsigned int CreateShader(const std::span<const Eclipse::Byte> someSpirvs, ShaderStage aStage) override;
 		unsigned int CreateShaderProgram(unsigned int* ps, unsigned int* vs) override;
 
+		void DeleteTexture(unsigned int id) override;
 
 	public:
 		void BindTexture(unsigned textureIndex) override;

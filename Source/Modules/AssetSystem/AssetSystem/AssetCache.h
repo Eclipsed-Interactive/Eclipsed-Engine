@@ -20,7 +20,10 @@ namespace Eclipse::AssetSystem
 		static void MarkForReload(GUID guid);
 		static void ProcessReloads();
 
+		static void ProcessUnload();
+
 	private:
+		static std::vector<GUID> pendingUnloading;
 		static std::vector<GUID> pendingReload;
 		static std::unordered_map<GUID, AssetData*, GUIDHash> loadedAssets;
 	};

@@ -10,6 +10,16 @@
 
 namespace Eclipse::AssetSystem
 {
+	void MaterialLoader::Delete(AssetData* data) const
+	{
+		if (!data) return;
+
+		MaterialData* tex = static_cast<MaterialData*>(data);
+		delete tex;
+
+		tex = nullptr;
+	}
+
 	bool MaterialLoader::Load(ArtifactReader& aReader, AssetData* aData) const
 	{
 		MaterialData* tex = static_cast<MaterialData*>(aData);

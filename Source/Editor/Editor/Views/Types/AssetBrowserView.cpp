@@ -229,6 +229,9 @@ namespace Eclipse::Editor
 
 		for (Utilities::FileNode* node : Active_View_Node->children)
 		{
+			if (!node->isDirectory && node->info.guid.IsEmpty())
+				Assets::TryGetGuid(node->info.filePath, node->info.guid);
+
 			CheckAssetViewEntryClicked(node);
 			entryIndex++;
 		}
@@ -271,7 +274,10 @@ namespace Eclipse::Editor
 		ImGui::PushFont(EditorUI::FontExtraLarge);
 		ImGui::PushStyleColor(ImGuiCol_Text, col.Value);
 
-		if (node->info.type == Utilities::FileInfo::FileType_Texture)
+		const bool hasPreview = node->info.type == Utilities::FileInfo::FileType_Texture
+			&& PreviewManager::GetPreviewData(node->info.guid).height > 0;
+
+		if (hasPreview)
 		{
 			const Preview& data = PreviewManager::GetPreviewData(node->info.guid);
 

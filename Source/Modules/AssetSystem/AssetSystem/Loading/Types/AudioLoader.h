@@ -15,6 +15,7 @@ namespace Eclipse::AssetSystem
 
 		unsigned int GetMagic() const override { return 'EAUD'; }
 		AssetData* Create() const override { return new AudioData; }
+		void Delete(AssetData* data) const override;
 		bool Load(ArtifactReader& aReader, AssetData* aData) const override;
 		bool Unload(AssetData* aData) const override;
 	};

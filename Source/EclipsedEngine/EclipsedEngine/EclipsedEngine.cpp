@@ -46,6 +46,8 @@
 #include <AssetSystem/Assets/Types/Texture.h>
 #include <AssetSystem/Assets/Types/Material.h>
 #include <AssetSystem/Helper/TextManager.h>
+#include <AssetSystem/AssetDeletionQueue.h>
+#include <AssetSystem/Assets.h>
 
 // Things of great importance
 
@@ -124,6 +126,8 @@ namespace Eclipse
 
 		ImGui_Init();
 
+		Assets::CollectAllDefaultAssets();
+
 #if ECL_DEV_CONSOLE_ENABLED
 		DevConsole::Init();
 #endif
@@ -178,6 +182,8 @@ namespace Eclipse
 
 
 		ComponentManager::CommitDestroy();
+
+		AssetSystem::AssetDeletionQueue::ProcessPendingForDelete();
 	}
 
 	void Engine::Update()

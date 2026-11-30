@@ -13,7 +13,7 @@
 
 #include "Physics/PhysicsEngine.h"
 
-#include <AssetSystem/Loading/AssetLoader.h>
+#include <AssetSystem/Assets.h>
 
 #include <Core/MainSingleton.h>
 
@@ -111,16 +111,14 @@ namespace Eclipse
 
 	void SpriteRenderer2D::OnComponentAdded()
 	{
-		// Ugla
-		PixelPickMaterial = Eclipse::AssetSystem::AssetLoader::Load<Material>("engine://Default/Materials/Editor/PixelPick_Material.mat");
+		PixelPickMaterial = Assets::GetPixelPickMaterial();
 
 		if (myMaterial.IsReady()) hasMaterial = true;
 		if (mySprite.IsReady()) hasSprite = true;
 
 		if (!hasMaterial)
 		{
-			// Ugla
-			myMaterial = Eclipse::AssetSystem::AssetLoader::Load<Material>("engine://Default/Materials/Default_2D_Material.mat");
+			myMaterial = Assets::GetSpriteMaterial();
 			hasMaterial = true;
 		}
 

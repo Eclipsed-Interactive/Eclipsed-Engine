@@ -11,6 +11,7 @@
 
 namespace Eclipse::AssetSystem
 {
+	std::vector<GUID> AssetCache::pendingUnloading;
 	std::vector<GUID> AssetCache::pendingReload;
 	std::unordered_map<GUID, AssetData*, GUIDHash> AssetCache::loadedAssets;
 
@@ -34,10 +35,15 @@ namespace Eclipse::AssetSystem
 	void AssetCache::Delete(GUID guid)
 	{
 		auto it = loadedAssets.find(guid);
-		if (it != loadedAssets.end())
+		if (it == loadedAssets.end() || !it->second) return;
+
+		AssetData* data = it->second;
+		loadedAssets.erase(it);
+
+		if (const IAssetLoader* loader = AssetLoaderRegistry::FindByMagic(data->magic))
 		{
-			delete loadedAssets[guid];
-			loadedAssets.erase(guid);
+			loader->Unload(data);
+			loader->Delete(data);
 		}
 	}
 
@@ -63,6 +69,16 @@ namespace Eclipse::AssetSystem
 
 			loader->Unload(data);
 			loader->Load(reader, data);
+		}
+
+		pendingReload.clear();
+	}
+
+	void AssetCache::ProcessUnload()
+	{
+		for (GUID guid : pendingUnloading)
+		{
+			Delete(guid);
 		}
 
 		pendingReload.clear();

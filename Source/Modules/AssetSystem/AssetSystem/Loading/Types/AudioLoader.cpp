@@ -10,6 +10,17 @@
 
 namespace Eclipse::AssetSystem
 {
+	void AudioLoader::Delete(AssetData* data) const
+	{
+		if (!data) return;
+
+		AudioData* tex = static_cast<AudioData*>(data);
+		delete tex;
+
+		tex = nullptr;
+
+	}
+
 	bool AudioLoader::Load(ArtifactReader& aReader, AssetData* aData) const
 	{
 		AudioData* aud = static_cast<AudioData*>(aData);

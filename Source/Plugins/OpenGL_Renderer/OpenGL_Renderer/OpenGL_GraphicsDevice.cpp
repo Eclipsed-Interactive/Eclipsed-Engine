@@ -114,6 +114,10 @@ namespace Eclipse::Graphics::OpenGL
 		return program;
 	}
 
+	void OpenGL_GraphicsDevice::DeleteTexture(unsigned int id)
+	{
+		glDeleteTextures(1, &id);
+	}
 
 	void OpenGL_GraphicsDevice::Clear(ClearFlags flags, const Math::Color& color, float depth, unsigned char stencil)
 	{
