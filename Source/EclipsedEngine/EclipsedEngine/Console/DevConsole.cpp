@@ -174,6 +174,8 @@ namespace Eclipse
 
 	void DevConsole::ExecuteCommand(const char* Command)
 	{
+		CurrentOpenState = 0;
+
 		SetSrollToBottom = true;
 
 		std::string CommandString = std::string(Command);

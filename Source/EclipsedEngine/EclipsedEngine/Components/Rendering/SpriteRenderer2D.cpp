@@ -132,11 +132,14 @@ namespace Eclipse
 
 		graphicsDevice = Graphics::RendererManager::GetRenderer().GetDevice();
 
+		gameObject->transform->AddFunctionToRunOnDirtyUpdate(this, [&](){ RemakeFrustumBox(); });
+
 		OnChangeColor();
 		OnChangeMaterial();
 		OnChangeMirror();
 		OnChangeSprite();
 		OnChangeZIndex();
+		RemakeFrustumBox();
 	}
 
 	void SpriteRenderer2D::CheckInFrustum()
@@ -166,6 +169,9 @@ namespace Eclipse
 #else
 		IsInFrustumGame = Eclipse::PhysicsEngine::InclusiveCollisionCheck(MinBounds, MaxBounds, Min, Max);
 #endif
+
+		DebugDrawer::DrawSquareMinMax(Min, Max);
+		DebugDrawer::DrawSquareMinMax(MinBounds, MaxBounds);
 	}
 
 	void SpriteRenderer2D::RemakeFrustumBox()
@@ -186,8 +192,6 @@ namespace Eclipse
 
 		MinBounds = transformBuffer.Position - RotatedExtents;
 		MaxBounds = transformBuffer.Position + RotatedExtents;
-
-		DebugDrawer::DrawSquareMinMax(MinBounds, MaxBounds);
 	}
 
 	void SpriteRenderer2D::Render()
@@ -197,7 +201,8 @@ namespace Eclipse
 
 		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 
-		commandListManager->GetSpriteCommandList().Enqueue([this]() { RemakeFrustumBox(); CheckInFrustum(); });
+		commandListManager->GetSpriteCommandList().Enqueue([this]() { CheckInFrustum(); });
+		RemakeFrustumBox();
 
 		if (gameObject->GetIsStatic())
 		{

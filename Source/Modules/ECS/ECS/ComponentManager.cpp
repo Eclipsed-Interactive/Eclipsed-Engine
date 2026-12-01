@@ -823,7 +823,6 @@ namespace Eclipse
 	Eclipse::Component* ComponentManager::AddComponent(GameObjectID aGOID, Eclipse::Component* (__cdecl* createFunc)(unsigned char* address), size_t size)
 	{
 		Component* component = AddComponentWithID(aGOID, Component::GetNextComponentID(), createFunc, size);
-		component->OnComponentAdded();
 
 		return component;
 	}
@@ -1024,7 +1023,6 @@ namespace Eclipse
 	Component* ComponentManager::AddComponent(GameObjectID aGOID, void* (__cdecl* createFunc)(unsigned char* address), size_t size)
 	{
 		Component* component = AddComponentWithID(aGOID, Component::GetNextComponentID(), createFunc, size);
-		component->OnComponentAdded();
 
 		return component;
 	}
