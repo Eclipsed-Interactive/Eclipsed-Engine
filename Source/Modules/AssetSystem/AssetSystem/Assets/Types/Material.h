@@ -6,6 +6,7 @@
 #include <Core/Math/Color.h>
 
 #include "AssetSystem.Core.hpp"
+#include "AssetSystem/AssetMacros.hpp"
 
 namespace Eclipse
 {
@@ -19,8 +20,8 @@ namespace Eclipse
 	class ASSETSYSTEM_API Material
 	{
 	public:
-		Material() = default;
 		Material(AssetSystem::AssetData* aData, GUID aGuid);
+		ASSET_ASSIGNMENT_OPERATORS_DECL(Material);
 
 	public:
 		constexpr static unsigned int Magic = 'EMAT';

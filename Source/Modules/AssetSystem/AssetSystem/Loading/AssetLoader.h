@@ -40,6 +40,7 @@ namespace Eclipse::AssetSystem
 
 		AssetData* data = AssetCache::Store(aGuid, loader->Create());
 		data->magic = T::Magic;
+		data->guid = aGuid;
 
 		ArtifactReader reader(bytes);
 

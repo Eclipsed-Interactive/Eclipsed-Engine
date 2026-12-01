@@ -5,6 +5,8 @@
 
 #include <AssetSystem/Loading/AssetLoader.h>
 
+#include "DefaultAssetsManager.h"
+
 #include "AssetSystem.Core.hpp"
 
 #include "Assets/Types/Material.h"

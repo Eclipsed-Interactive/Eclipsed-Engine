@@ -8,6 +8,16 @@
 
 namespace Eclipse::AssetSystem
 {
+	void SceneLoader::Delete(AssetData* data) const
+	{
+		if (!data) return;
+
+		SceneData* tex = static_cast<SceneData*>(data);
+		delete tex;
+
+		tex = nullptr;
+	}
+
 	bool SceneLoader::Load(ArtifactReader& aReader, AssetData* aData) const
 	{
 		SceneData* scene = static_cast<SceneData*>(aData);

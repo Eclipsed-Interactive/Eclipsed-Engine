@@ -165,92 +165,52 @@ namespace Eclipse::Editor
 
 		if (ImGui::MenuItem("Material"))
 		{
-			//std::filesystem::path savedPath;
-			//if (activePath.has_extension())
-			//{
-			//	activePath.remove_filename();
-			//	savedPath = activePath;
-			//}
-			//else
-			//	savedPath = activePath;
+			std::filesystem::path folder = activePath;
 
-			//std::string path = (activePath / "Test.mat").generic_string();
+			std::filesystem::path newFile = folder / "Material.mat";
+			for (int i = 1; std::filesystem::exists(newFile); ++i)
+				newFile = folder / ("Material " + std::to_string(i) + ".mat");
 
-			//Assets::SerializableMaterialData matData;
-			//std::ofstream of(path, std::ios::binary);
+			std::error_code ec;
+			std::filesystem::copy_file(PathManager::GetEngineAssetsPath() / "Default/Materials/Default_2D_Material.mat", newFile, ec);
 
-			//cereal::JSONOutputArchive ar(of);
-			//ar(matData);
+			if (!ec)
+			{
+				activePathAtRenaming = newFile;
+				std::string str = activePathAtRenaming.filename().replace_extension().string();
+				memcpy(tempName, str.c_str(), str.size() + 1);
 
-			//activePath = savedPath;
+				renameModal = true;
+				focusNameRename = true;
+			}
 		}
 
 		if (ImGui::MenuItem("Component"))
 		{
-			std::filesystem::path savedPath;
-			if (activePath.has_extension())
-			{
-				activePath.remove_filename();
-				savedPath = activePath;
-			}
-			else
-				savedPath = activePath;
 
-			//LOG_ERROR("Creating Component not implemented.");
-
-			activePath = savedPath;
 		}
 
 		if (ImGui::MenuItem("Scene"))
 		{
-			std::filesystem::path savedPath;
-			if (activePath.has_extension())
+			std::filesystem::path folder = activePath;
+
+			std::filesystem::path newFile = folder / "NewScene.scene";
+			for (int i = 1; std::filesystem::exists(newFile); ++i)
+				newFile = folder / ("NewScene " + std::to_string(i) + ".scene");
+
+			std::ofstream file(newFile);
+			file.close();
+
+			if (std::filesystem::exists(newFile))
 			{
-				activePath.remove_filename();
-				savedPath = activePath;
+				activePathAtRenaming = newFile;
+				std::string str = activePathAtRenaming.filename().replace_extension().string();
+				memcpy(tempName, str.c_str(), str.size() + 1);
+
+				renameModal = true;
+				focusNameRename = true;
 			}
-			else
-				savedPath = activePath;
-
-			std::ofstream outputStream(PathManager::GetAssetsPath() / activePath / "NewScene.scene");
-			outputStream.close();
-
-			activePath = savedPath;
 		}
-
-		if (ImGui::MenuItem("Physics Material"))
-		{
-			std::filesystem::path savedPath;
-			if (activePath.has_extension())
-			{
-				activePath.remove_filename();
-				savedPath = activePath;
-			}
-			else
-				savedPath = activePath;
-
-
-			activePath = savedPath;
-		}
-
-		// if (ImGui::MenuItem("Prefab"))
-		// {
-		// 	std::filesystem::path savedPath;
-		// 	if (activePath.has_extension())
-		// 	{
-		// 		activePath.remove_filename();
-		// 		savedPath = activePath;
-		// 	}
-		// 	else
-		// 		savedPath = activePath;
-
-		// 	std::ofstream outputStream(activePath / "New prefab.eprf");
-
-		// 	outputStream << "Test";
-		// 	outputStream.close();
-
-		// 	activePath = savedPath;
-		// }
 	}
 }
 #endif

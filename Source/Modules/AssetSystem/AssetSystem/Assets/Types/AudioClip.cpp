@@ -8,7 +8,10 @@ namespace Eclipse
 	AudioClip::AudioClip(AssetSystem::AssetData* aData, GUID aGuid)
 		: myGuid(aGuid), myData(reinterpret_cast<AssetSystem::AudioData*>(aData))
 	{
+		myData->IncreaseRefCount();
 	}
+
+	ASSET_ASSIGNMENT_OPERATORS_IMPL(AudioClip);
 
 	void* AudioClip::GetAudio() const
 	{

@@ -4,6 +4,7 @@
 
 #include "AssetSystem.Core.hpp"
 #include "AssetSystem/ShaderType.h"
+#include "AssetSystem/AssetMacros.hpp"
 
 namespace Eclipse
 {
@@ -16,8 +17,8 @@ namespace Eclipse
 	class ASSETSYSTEM_API Shader
 	{
 	public:
-		Shader() = default;
 		Shader(AssetSystem::AssetData* aData, GUID aGuid);
+		ASSET_ASSIGNMENT_OPERATORS_DECL(Shader);
 
 	public:
 		constexpr static unsigned int Magic = 'ESHA';

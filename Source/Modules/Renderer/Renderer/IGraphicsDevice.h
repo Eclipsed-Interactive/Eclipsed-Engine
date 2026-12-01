@@ -61,6 +61,8 @@ namespace Eclipse::Graphics
 		virtual unsigned int CreateShader(const std::span<const Eclipse::Byte> someSpirvs, ShaderStage stage) = 0;
 		virtual unsigned int CreateShaderProgram(unsigned int* ps, unsigned int* vs) = 0;
 
+		virtual void DeleteTexture(unsigned int id) = 0;
+
 	public:
 		virtual void BindTexture(unsigned textureIndex) = 0;
 		virtual void BindTexture(unsigned slot, unsigned textureIndex) = 0;

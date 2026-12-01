@@ -5,6 +5,8 @@
 
 namespace Eclipse
 {
+	ASSET_ASSIGNMENT_OPERATORS_IMPL(Material);
+
 	Material::Material(AssetSystem::AssetData* aData, GUID aGuid)
 		: myGuid(aGuid), myData(reinterpret_cast<AssetSystem::MaterialData*>(aData))
 	{
@@ -20,6 +22,8 @@ namespace Eclipse
 			psId == UINT_MAX ? nullptr : &psId,
 			vsId == UINT_MAX ? nullptr : &vsId
 		);
+
+		myData->IncreaseRefCount();
 	}
 
 	const Math::Color& Material::Color() const

@@ -42,8 +42,7 @@ namespace Eclipse::Graphics::OpenGL
 
 	void OpenGL_InstancedRenderer::ExecuteStaticRendering()
 	{
-		// Ugla
-		static Material myInstanceMaterial = Assets::Load<Material>("engine://Default/Materials/Default_2D_Instance_Material.mat");
+		static Material myInstanceMaterial = Assets::GetInstancedSpriteMaterial();
 
 		auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
 		auto* graphicsDevice = Graphics::RendererManager::GetRenderer().GetDevice();
@@ -100,8 +99,7 @@ namespace Eclipse::Graphics::OpenGL
 	}
 	void OpenGL_InstancedRenderer::ExecutePixelPickingStaticRendering()
 	{
-		// Ugla
-		static Material PixelPickMaterial = Eclipse::AssetSystem::AssetLoader::Load<Material>("engine://Default/Materials/Editor/Default_2D_Instance_PixelPicking_Material.mat");
+		static Material PixelPickMaterial = Assets::GetInstancedPixelPickMaterial();
 
 		auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
 		auto* graphicsDevice = Graphics::RendererManager::GetRenderer().GetDevice();

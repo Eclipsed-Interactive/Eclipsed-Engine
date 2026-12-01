@@ -8,6 +8,16 @@
 
 namespace Eclipse::AssetSystem
 {
+	void TextureLoader::Delete(AssetData* data) const
+	{
+		if (!data) return;
+
+		TextureData* tex = static_cast<TextureData*>(data);
+		delete tex;
+
+		tex = nullptr;
+	}
+
 	bool TextureLoader::Load(ArtifactReader& aReader, AssetData* aData) const
 	{
 		TextureData* tex = static_cast<TextureData*>(aData);
@@ -46,6 +56,12 @@ namespace Eclipse::AssetSystem
 
 	bool TextureLoader::Unload(AssetData* aData) const
 	{
-		return false;
+		TextureData* tex = static_cast<TextureData*>(aData);
+		if (!tex) return false;
+
+		Graphics::IGraphicsDevice* device = Graphics::RendererManager::GetRenderer().GetDevice();
+		device->DeleteTexture(tex->textureID);
+
+		return true;
 	}
 }

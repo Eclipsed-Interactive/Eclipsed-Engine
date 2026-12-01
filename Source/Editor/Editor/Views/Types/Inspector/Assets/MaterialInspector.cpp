@@ -27,5 +27,7 @@ namespace Eclipse::Editor
 	void MaterialInspector::Draw(const InspectableTarget& target)
 	{
 		AssetTarget asset = std::get<AssetTarget>(target);
+
+		return;
 	}
 }
