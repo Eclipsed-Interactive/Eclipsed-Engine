@@ -167,9 +167,6 @@ namespace Eclipse
 #else
 		IsInFrustumGame = Eclipse::PhysicsEngine::InclusiveCollisionCheck(MinBounds, MaxBounds, Min, Max);
 #endif
-
-		DebugDrawer::DrawSquareMinMax(Min, Max);
-		DebugDrawer::DrawSquareMinMax(MinBounds, MaxBounds);
 	}
 
 	void SpriteRenderer2D::RemakeFrustumBox()

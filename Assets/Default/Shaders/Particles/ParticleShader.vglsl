@@ -30,6 +30,7 @@ out vec4 vColor;
 out vec2 vCameraScale;
 out float vScale;
 out float vRotation;
+out float vCameraRotation;
 out float vResolutionRatio;
 out float vLifeTime;
 
@@ -49,11 +50,11 @@ void main()
     vColor = vec4(float(ColorR) / 255.f, float(ColorG) / 255.f, float(ColorB) / 255.f, float(ColorA) / 255.f);
 
     vScale = Position.w;
-    vRotation = cameraRotation + Params.y;
+    vRotation = Params.y;
+    vCameraRotation = cameraRotation;
     vCameraScale = cameraScale;
     vResolutionRatio = resolutionRatio;
 
     vec2 vtxPos = (Position.xy - cameraPosition) * cameraScale;
-    vtxPos.x *= resolutionRatio;
     gl_Position = vec4(vtxPos, 0, 1);
 };

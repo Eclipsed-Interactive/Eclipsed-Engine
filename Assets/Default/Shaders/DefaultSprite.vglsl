@@ -48,7 +48,8 @@ void main()
    vec2 worldPosition = transform.position + rotatedVertex;
    vec2 cameraRelative = worldPosition - cameraPosition;
 
-   mat2 camRot = mat2(cos(cameraRotation), -sin(cameraRotation), sin(cameraRotation), cos(cameraRotation));
+   float InversedCameraRotation = -cameraRotation;
+   mat2 camRot = mat2(cos(InversedCameraRotation), -sin(InversedCameraRotation), sin(InversedCameraRotation), cos(InversedCameraRotation));
    vec2 logicalPosition = cameraRelative * camRot;
 
    logicalPosition *= cameraScale;

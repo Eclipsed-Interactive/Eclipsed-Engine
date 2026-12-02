@@ -154,6 +154,9 @@ void Eclipse::Editor::SceneView::SpriteDragging()
 	GameObjectID currentGO = SelectionContext::GetCurrentData<GameObjectTarget>();
 	GameObject* go = ComponentManager::GetGameObject(currentGO);
 
+	if (!go)
+		return;
+
 	Transform2D* transform = go->transform;
 
 	Math::Vector2f RotatedExtents = mouseDeltaECL;

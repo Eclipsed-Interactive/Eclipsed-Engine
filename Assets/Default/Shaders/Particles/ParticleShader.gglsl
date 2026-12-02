@@ -7,6 +7,7 @@ in vec4 vColor[];
 in vec2 vCameraScale[];
 in float vScale[];
 in float vRotation[];
+in float vCameraRotation[];
 in float vResolutionRatio[];
 in float vLifeTime[];
 in uint vTextureIndex[];
@@ -29,11 +30,16 @@ void main()
 
     vec2 UVs[4] = vec2[4](vec2(0, 1), vec2(0, 0), vec2(1, 1), vec2(1, 0));
 
+    float InversedCameraRotation = vCameraRotation[0];
+    mat2 camRot = mat2(cos(InversedCameraRotation), -sin(InversedCameraRotation), sin(InversedCameraRotation), cos(InversedCameraRotation));
+
     for (int i = 0; i < 4; ++i)
     {
         vec2 offset = rot * corners[i] * vCameraScale[0];
-        offset.x *= vResolutionRatio[0];
-        gl_Position = gl_in[0].gl_Position + vec4(offset, 0.0, 0.0);
+        vec2 NoCameraRotationPosition = gl_in[0].gl_Position.xy + offset;
+        vec2 FinalPosition = NoCameraRotationPosition * camRot;
+        FinalPosition.x *= vResolutionRatio[0];
+        gl_Position = vec4(FinalPosition, 0.0, 1.0);
         TexCoord = UVs[i];
         gColor = vColor[0];
         TextureIndex = vTextureIndex[0];
