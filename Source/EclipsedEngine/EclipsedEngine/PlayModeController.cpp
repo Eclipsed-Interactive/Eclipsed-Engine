@@ -5,7 +5,6 @@
 
 #include <ECS/ComponentManager.h>
 #include <Core/EventSystem/EventSystem.h>
-#include <Editor/Game/GameModuleManager.h>
 
 namespace Eclipse
 {
@@ -89,8 +88,6 @@ namespace Eclipse
 
 	void PlayModeController::ApplyMode()
 	{
-		if (GameModuleManager::HasBuildErrors()) return;
-
 		if (CurrentMode == RequestedMode)
 			return;
 

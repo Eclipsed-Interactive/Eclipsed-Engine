@@ -18,7 +18,9 @@
 #include "FontAwesome/7/IconsFontAwesome7.h"
 
 #include <EclipsedEngine/EclipsedEngine.h>
-#include <Editor/PlayModeController.h>
+#include <EclipsedEngine/PlayModeController.h>
+
+#include "Editor/Game/GameModuleManager.h"
 
 namespace Eclipse::Editor
 {
@@ -101,9 +103,11 @@ namespace Eclipse::Editor
 	{
 		CenterButtons(1);
 
+		ImGui::BeginDisabled(GameModuleManager::HasBuildErrors());
 		if (ImGui::Button(ICON_FA_PLAY, PlayModeButtonSize))
 		{
 			PlayModeController::SetPlayMode(PlayMode::Playing);
 		}
+		ImGui::EndDisabled();
 	}
 }

@@ -27,7 +27,7 @@
 #include "Core/MainSingleton.h"
 #include "Core/PathManager.h"
 
-#include <Editor/PlayModeController.h>
+#include <EclipsedEngine/PlayModeController.h>
 #include <Editor/Game/GameModuleManager.h>
 
 namespace Eclipse::Editor

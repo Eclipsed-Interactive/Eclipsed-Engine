@@ -48,6 +48,7 @@
 #include <AssetSystem/Helper/TextManager.h>
 #include <AssetSystem/AssetDeletionQueue.h>
 #include <AssetSystem/Assets.h>
+#include "PlayModeController.h"
 
 // Things of great importance
 
@@ -201,6 +202,10 @@ namespace Eclipse
 
 		ComponentManager::EarlyUpdateComponents();
 
+		if (PlayModeController::ShouldTick())
+		{
+			Engine::UpdateGame();
+		}
 	}
 
 	void Engine::BeginFrame()

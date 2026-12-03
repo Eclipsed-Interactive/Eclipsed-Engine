@@ -1,5 +1,6 @@
 #pragma once
 
+#include "EclipsedEngine.Core.hpp"
 #include <string>
 
 namespace Eclipse
@@ -11,7 +12,7 @@ namespace Eclipse
 		Stopped
 	};
 
-	class PlayModeController
+	class ECL_API PlayModeController
 	{
 	public:
 		static PlayMode GetPlayMode();
