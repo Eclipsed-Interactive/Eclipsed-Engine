@@ -14,6 +14,7 @@ set(CMAKE_PCH_INSTANTIATE_TEMPLATES ON)
 # set(CMAKE_UNITY_BUILD ON)
 
 option(BUILD_EDITOR "If enabled, then builds the editor." ON)
+option(USE_SANDBOX "If enabled, then builds the editor." ON)
 
 add_compile_definitions(
     WIN32_LEAN_AND_MEAN
@@ -57,8 +58,14 @@ add_subdirectory(${ECL_ENGINE_DIR}/Source/Externals/ImGui)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Source/Externals/steamsdk/CMakeLists.txt")
     add_subdirectory(${ECL_ENGINE_DIR}/Source/Externals/steamsdk)
     add_compile_definitions(STEAMSDK_PRESENT)
-    add_compile_definitions("CONTENT_PATH=\"${ECL_ENGINE_DIR}/Sandbox\"")
 endif()
+
+if(USE_SANDBOX)
+    add_compile_definitions("CONTENT_PATH=\"${ECL_ENGINE_DIR}/Sandbox\"")
+else()
+    add_compile_definitions("CONTENT_PATH=\"${CMAKE_SOURCE_DIR}\"")
+endif()
+
 
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Core)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Audio)

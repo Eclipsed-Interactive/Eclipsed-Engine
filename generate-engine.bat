@@ -27,7 +27,8 @@ cmake -G "Visual Studio 18 2026" ^
     -T host=x64 ^
     -S . ^
     -B Temp/Binary ^
-    -DBUILD_EDITOR=ON
+    -DBUILD_EDITOR=ON ^
+    -D USE_SANDBOX=ON
 
 
 echo.
