@@ -38,7 +38,23 @@ namespace Eclipse::Editor
 	}
 	void AssetBrowserViewContextMenu::SetActivePath(const std::filesystem::path& aPath)
 	{
+		const std::filesystem::path root = std::filesystem::weakly_canonical(rootPath);
+		const std::filesystem::path active = std::filesystem::weakly_canonical(aPath);
+
+		const std::filesystem::path rel = active.lexically_relative(root);
+
+		if (rel.empty() || *rel.begin() == "..")
+		{
+			activePath = rootPath;
+			return;
+		}
+
 		activePath = aPath;
+	}
+
+	void AssetBrowserViewContextMenu::SetRootPath(const std::filesystem::path& aPath)
+	{
+		rootPath = aPath;
 	}
 
 	void AssetBrowserViewContextMenu::UpdateAlways()

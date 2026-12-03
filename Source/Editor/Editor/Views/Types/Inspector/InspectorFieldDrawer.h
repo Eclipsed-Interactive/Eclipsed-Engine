@@ -14,6 +14,7 @@
 #include "Reflection/Reflection.hpp"
 #include "ImGui/imgui.h"
 
+#include "Core/GUID.h"
 
 namespace Eclipse::Editor
 {
@@ -24,6 +25,8 @@ namespace Eclipse::Editor
 		static void Draw(T& v, const Reflection::FieldEntry& field);
 
 		static void Draw(void* v, const Reflection::FieldEntry& field);
+
+		static bool DrawGuidField(GUID& aGuid, const char* aDnd);
 
 		static void RegisterDefaults();
 		static bool DrawValue(void* value, TypeID type, const Reflection::AttributeContainer& attrs);

@@ -84,13 +84,18 @@ namespace Eclipse::Serialization
 	inline T FromJson(const rapidjson::Value& v)
 	{
 		T t{};
-		return FromJson(Type::GetTypeID<T>(), &t, v);
+		FromJson(Type::GetTypeID<T>(), &t, v);
+		return t;
 	}
 
 	template<typename T>
-	inline void FromJson(T* t, std::string_view v)
+	inline T FromJson(T* t, std::string_view v)
 	{
-		//Serialization::GetJson<T>().fromJson(t, v);
+		rapidjson::Document doc;
+		doc.Parse(v.data(), v.size());
+		if (doc.HasParseError()) return;
+
+		FromJson(Type::GetTypeID<T>(), t, doc);
 	}
 
 	template<typename T>

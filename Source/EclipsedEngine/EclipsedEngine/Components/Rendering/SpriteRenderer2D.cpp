@@ -194,6 +194,8 @@ namespace Eclipse
 		if (!gameObject->transform)
 			return;
 
+		myMaterialBuffer.color = myMaterial.Color() * myColor;
+
 		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 
 		commandListManager->GetSpriteCommandList().Enqueue([this]() { CheckInFrustum(); });

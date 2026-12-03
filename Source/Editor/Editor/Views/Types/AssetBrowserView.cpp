@@ -43,6 +43,7 @@ namespace Eclipse::Editor
 			shouldReloadAssets = true;
 			});
 
+		ctxMenu.SetRootPath(PathManager::GetAssetsPath());
 		ctxMenu.SetActivePath(PathManager::GetAssetsPath());
 	}
 
@@ -243,7 +244,7 @@ namespace Eclipse::Editor
 
 		if (ImGui::IsItemClicked(ImGuiMouseButton_Left))
 		{
-			ActivePath = "";
+			ActivePath = ActivePath.parent_path();
 			ctxMenu.SetActivePath(ActivePath);
 			ActiveEntryIndex = -1;
 		}

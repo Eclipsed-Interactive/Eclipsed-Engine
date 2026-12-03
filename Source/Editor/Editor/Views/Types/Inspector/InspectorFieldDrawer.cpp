@@ -182,6 +182,11 @@ namespace Eclipse::Editor
 
 	}
 
+	bool InspectorFieldDrawer::DrawGuidField(GUID& aGuid, const char* aDnd)
+	{
+		return false;
+	}
+
 
 
 
