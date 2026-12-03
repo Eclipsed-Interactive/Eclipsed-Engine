@@ -83,7 +83,6 @@ foreach(DIR ${SUBDIRS})
 
         add_subdirectory("${DIR}")
   
-        add_dependencies(Launcher ${DIR_NAME})
         add_dependencies(Editor ${DIR_NAME})
     endif()
 endforeach()
@@ -103,7 +102,6 @@ foreach(DIR ${SUBDIRS})
 
         add_subdirectory("${DIR}")
   
-        add_dependencies(Launcher ${DIR_NAME})
         add_dependencies(Editor ${DIR_NAME})
     endif()
 endforeach()
