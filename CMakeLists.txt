@@ -70,7 +70,6 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Modules/Networking)
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Modules/Serialization)
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/EclipsedEngine)
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/EclipsedEntry)
-add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Launcher)
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Editor)
 
 file(GLOB SUBDIRS LIST_DIRECTORIES true
