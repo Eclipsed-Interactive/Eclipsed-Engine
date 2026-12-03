@@ -1,0 +1,27 @@
+{
+    "physics": {
+        "gravity": {
+            "cereal_class_version": 0,
+            "x": 0.0,
+            "y": 0.0
+        },
+        "PhysicsLayers": {
+            "value0": 255,
+            "value1": 255,
+            "value2": 255,
+            "value3": 255,
+            "value4": 255,
+            "value5": 255,
+            "value6": 255,
+            "value7": 255,
+            "value8": 255,
+            "value9": 255,
+            "value10": 255,
+            "value11": 255,
+            "value12": 255,
+            "value13": 255,
+            "value14": 255,
+            "value15": 255
+        }
+    }
+}

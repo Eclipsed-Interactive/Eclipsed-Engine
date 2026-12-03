@@ -13,11 +13,12 @@ namespace Eclipse::Reflection
 	{
 	public:
 		static void Clear(const std::filesystem::path& path);
-		static void Generate(const std::filesystem::path& path, bool useStatic);
+		static void Generate(const std::filesystem::path& path, const std::string& name, bool useStatic);
+		static std::string GetModuleName(const std::filesystem::path& folder);
 
 	private:
 		static void GenerateFile(const std::filesystem::path& generationPath, const TypeDescriptor& descriptor);
-		static void GenerateRegistratorFileDynamicInitiator(const std::filesystem::path& generationPath);
-		static void GenerateRegistratorFileStaticInitiator(const std::filesystem::path& generationPath);
+		static void GenerateRegistratorFileDynamicInitiator(const std::filesystem::path& generationPath, const std::string& name);
+		static void GenerateRegistratorFileStaticInitiator(const std::filesystem::path& generationPath, const std::string& name);
 	};
 }

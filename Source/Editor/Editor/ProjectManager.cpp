@@ -11,23 +11,23 @@ namespace Eclipse::Editor
 	{
 		namespace fs = std::filesystem;
 
-		std::string path;
-		if (fs::exists(".ini"))
-		{
-			path = LoadProjectFromFile();
-		}
+		//std::string path;
+		//if (fs::exists(".ini"))
+		//{
+		//	path = LoadProjectFromFile();
+		//}
 
-		if (path.empty())
-		{
-			path = Files::SelectFolderDialog();
-		}
+		//if (path.empty())
+		//{
+		//	path = Files::SelectFolderDialog();
+		//}
 
 
-		SaveProjectPath(path);
+		//SaveProjectPath(path);
 
-		PathManager::SetProjectPath(path.c_str());
+		PathManager::SetProjectPath(CONTENT_PATH);
 
-		return path;
+		return CONTENT_PATH;
 	}
 
 	std::string ProjectManager::LoadProjectFromFile()

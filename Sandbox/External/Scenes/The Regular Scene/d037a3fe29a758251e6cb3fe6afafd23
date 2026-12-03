@@ -1,0 +1,56 @@
+{
+    "id": "d037a3fe29a758251e6cb3fe6afafd23",
+    "name": "New Sprite",
+    "static": false,
+    "version": 0,
+    "components": [
+        {
+            "component_type_str": "Transform2D",
+            "fields": {
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "rotation": 0.0,
+                "scale": {
+                    "x": 20.0,
+                    "y": 20.0
+                }
+            }
+        },
+        {
+            "component_type_str": "SpriteRenderer2D",
+            "fields": {
+                "myColor": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 0.0,
+                    "a": 1.0
+                },
+                "myMaterial": {
+                    "guid": "9d7428a3dd999e836c610f2324708218"
+                },
+                "mySprite": {
+                    "guid": ""
+                },
+                "myMirror": {
+                    "x": false,
+                    "y": false
+                },
+                "zIndex": 0
+            }
+        },
+        {
+            "component_type_str": "AudioEmitter",
+            "fields": {
+                "volume": 0.6740000247955322,
+                "audioClip": {
+                    "guid": ""
+                },
+                "EnableSpatial": false,
+                "playOnAwake": false,
+                "pan": 0.0
+            }
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "graphics": {
+        "resolution": {
+            "cereal_class_version": 0,
+            "x": 1280,
+            "y": 720
+        },
+        "fullscreen": false,
+        "numberOfRenderBuffers": 0,
+        "renderLights": false
+    }
+}

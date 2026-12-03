@@ -55,6 +55,7 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Externals/ImGui)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Source/Externals/steamsdk/CMakeLists.txt")
     add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Externals/steamsdk)
     add_compile_definitions(STEAMSDK_PRESENT)
+    add_compile_definitions("CONTENT_PATH=\"${CMAKE_SOURCE_DIR}/Sandbox\"")
 endif()
 
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Modules/Core)
@@ -70,7 +71,6 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Modules/Serialization)
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/EclipsedEngine)
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/EclipsedEntry)
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Launcher)
-add_subdirectory(${CMAKE_SOURCE_DIR}/Sandbox)
 add_subdirectory(${CMAKE_SOURCE_DIR}/Source/Editor)
 
 file(GLOB SUBDIRS LIST_DIRECTORIES true

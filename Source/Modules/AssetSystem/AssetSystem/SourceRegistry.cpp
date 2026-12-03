@@ -95,6 +95,7 @@ namespace Eclipse::AssetSystem
 	{
 		using namespace std::filesystem;
 
+		if (!std::filesystem::exists(aMount.sourceLocation)) return;
 		for (auto& it : recursive_directory_iterator(aMount.sourceLocation))
 		{
 			if (!it.is_regular_file()) continue;

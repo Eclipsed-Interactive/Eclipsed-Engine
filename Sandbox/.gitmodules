@@ -1,0 +1,4 @@
+[submodule "External/Engine"]
+	path = External/Engine
+	url = https://github.com/Eclipsed-Interactive/Eclipsed-Engine
+	branch = stable

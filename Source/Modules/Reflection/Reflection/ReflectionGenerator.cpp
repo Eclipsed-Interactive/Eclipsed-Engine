@@ -3,6 +3,7 @@
 #include "TypeRegistry.h"
 #include "TypeDescriptor.h"
 
+#include <cctype>
 #include <fstream>
 #include <filesystem>
 #include <Windows.h>
@@ -18,7 +19,23 @@ namespace Eclipse::Reflection
 		//MoveFileExW(path.c_str(), nullptr, MOVEFILE_DELAY_UNTIL_REBOOT);
 	}
 
-	void ReflectionGenerator::Generate(const std::filesystem::path& path, bool useStatic)
+	std::string ReflectionGenerator::GetModuleName(const std::filesystem::path& folder)
+	{
+		std::filesystem::path clean = folder.lexically_normal();
+		if (!clean.has_filename())
+			clean = clean.parent_path();
+
+		std::string name = clean.filename().string();
+		for (char& c : name)
+		{
+			if (!std::isalnum(static_cast<unsigned char>(c)))
+				c = '_';
+		}
+
+		return name;
+	}
+
+	void ReflectionGenerator::Generate(const std::filesystem::path& path, const std::string& name, bool useStatic)
 	{
 		std::filesystem::create_directories(path);
 
@@ -29,11 +46,11 @@ namespace Eclipse::Reflection
 
 		if (useStatic)
 		{
-			GenerateRegistratorFileStaticInitiator(path);
+			GenerateRegistratorFileStaticInitiator(path, name);
 		}
 		else
 		{
-			GenerateRegistratorFileDynamicInitiator(path);
+			GenerateRegistratorFileDynamicInitiator(path, name);
 		}
 	}
 
@@ -144,11 +161,11 @@ namespace Eclipse::Reflection
 		file << "};\n";
 	}
 
-	void ReflectionGenerator::GenerateRegistratorFileStaticInitiator(const std::filesystem::path& generationPath)
+	void ReflectionGenerator::GenerateRegistratorFileStaticInitiator(const std::filesystem::path& generationPath, const std::string& name)
 	{
 		using namespace std::filesystem;
 
-		const path filepath = generationPath / "ReflectionRegistrator.ref.cpp";
+		const path filepath = generationPath / (name + "_ReflectionRegistrator.ref.cpp");
 		std::ofstream file(filepath, std::ios::binary | std::ios::trunc);
 
 		if (!file)
@@ -162,9 +179,9 @@ namespace Eclipse::Reflection
 		file << "\n";
 
 		file
-			<< "struct ComponentsStaticInitiator\n"
+			<< "struct " << name << "_ComponentsStaticInitiator\n"
 			<< "{\n"
-			<< "\tComponentsStaticInitiator()\n"
+			<< "\t" << name << "_ComponentsStaticInitiator()\n"
 			<< "\t{\n";
 
 		for (auto [id, type] : TypeRegistry::GetAll())
@@ -179,20 +196,18 @@ namespace Eclipse::Reflection
 			<< "\t}\n"
 			<< "};\n"
 			<< "\n"
-			<< "inline ComponentsStaticInitiator __componentsStaticInititator = {};";
+			<< "static " << name << "_ComponentsStaticInitiator " << name << "_componentsStaticInitiator;\n";
 	}
 
-	void ReflectionGenerator::GenerateRegistratorFileDynamicInitiator(const std::filesystem::path& generationPath)
+	void ReflectionGenerator::GenerateRegistratorFileDynamicInitiator(const std::filesystem::path& generationPath, const std::string& name)
 	{
 		using namespace std::filesystem;
 
-		const path filepath = generationPath / "ReflectionRegistrator.ref.cpp";
+		const path filepath = generationPath / (name + "_ReflectionRegistrator.ref.cpp");
 		std::ofstream file(filepath, std::ios::binary | std::ios::trunc);
 
 		if (!file)
 			throw std::runtime_error("Failed to open reflection registrator file");
-
-		file << "#pragma once\n\n";
 
 		for (auto [id, type] : TypeRegistry::GetAll())
 		{

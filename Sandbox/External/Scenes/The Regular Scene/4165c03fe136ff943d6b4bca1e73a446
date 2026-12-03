@@ -1,0 +1,45 @@
+{
+    "id": "4165c03fe136ff943d6b4bca1e73a446",
+    "name": "New Sprite",
+    "static": false,
+    "version": 0,
+    "parent": "85d665befb7362df2afc08d6f034bd2e",
+    "components": [
+        {
+            "component_type_str": "Transform2D",
+            "fields": {
+                "position": {
+                    "x": 0.011428847908973694,
+                    "y": -1.0629642009735107
+                },
+                "rotation": -238.0,
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                }
+            }
+        },
+        {
+            "component_type_str": "SpriteRenderer2D",
+            "fields": {
+                "myColor": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                },
+                "myMaterial": {
+                    "guid": "9d7428a3dd999e836c610f2324708218"
+                },
+                "mySprite": {
+                    "guid": ""
+                },
+                "myMirror": {
+                    "x": false,
+                    "y": false
+                },
+                "zIndex": 0
+            }
+        }
+    ]
+}

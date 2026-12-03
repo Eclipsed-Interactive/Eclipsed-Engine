@@ -1,0 +1,19 @@
+include_guard(GLOBAL)
+
+set(CMAKE_CXX_STANDARD 20)
+
+set(CMAKE_PCH_INSTANTIATE_TEMPLATES ON)
+set(CMAKE_UNITY_BUILD ON)
+
+set(HIDE_CMAKELISTS ON)
+
+get_filename_component(FOLDER_NAME "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
+
+set(ENGINE_PATH "${CMAKE_SOURCE_DIR}" CACHE PATH "Path to the engine")
+set(PLUGIN_NAME "${FOLDER_NAME}" STRING "Plugin name")
+set(PLUGIN_API_KEY "${FOLDER_NAME}" STRING "Plugin api key name")
+string(REPLACE "-" "_" PLUGIN_API_KEY "${PLUGIN_API_KEY}")
+
+set_property(GLOBAL PROPERTY 
+    USE_FOLDERS ON
+)

@@ -15,7 +15,7 @@ namespace Eclipse::Reflection
 		ReflectionFileScanner::ScanAndReflectFiles(content);
 
 		ReflectionGenerator::Clear(destination);
-		ReflectionGenerator::Generate(destination, useStatic);
+		ReflectionGenerator::Generate(destination, ReflectionGenerator::GetModuleName(content), useStatic);
 	}
 
 	const TypeEntry& Find(const std::string& typeName)
