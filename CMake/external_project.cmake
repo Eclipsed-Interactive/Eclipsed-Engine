@@ -70,7 +70,7 @@ target_include_directories(${TARGET_NAME}
         ${ROOT}
 
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/Source/Externals
+        ${ECL_ENGINE_DIR}/Source/Externals
 )
 
     # target_precompile_headers(${TARGET_NAME}

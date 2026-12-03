@@ -49,7 +49,7 @@ function(CreateProject TYPE)
 
     target_precompile_headers(${TARGET_NAME}
         PRIVATE
-            "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/Source/Modules/Core/Core/Eclipsed.pch.h>"
+            "$<$<COMPILE_LANGUAGE:CXX>:${ECL_ENGINE_DIR}/Source/Modules/Core/Core/Eclipsed.pch.h>"
     )
 
     target_sources(${TARGET_NAME}
@@ -89,7 +89,7 @@ function(CreateProject TYPE)
 
     # PRIVATE
     #     ${SOURCE_ROOT}
-    #     ${CMAKE_SOURCE_DIR}/Source/Externals
+    #     ${ECL_ENGINE_DIR}/Source/Externals
     # )
 
     # if(TARGET CoreEngine AND NOT TARGET_NAME STREQUAL "CoreEngine")
@@ -126,11 +126,11 @@ function(CreateProject TYPE)
 
     if(BUILD_EDITOR)
         set(LIB_OUTPUT
-            "${CMAKE_SOURCE_DIR}/Bin/Libs/"
+            "${ECL_ENGINE_DIR}/Bin/Libs/"
         )
 
         set(BIN_OUTPUT
-            "${CMAKE_SOURCE_DIR}/Bin"
+            "${ECL_ENGINE_DIR}/Bin"
         )
     else()
         set(LIB_OUTPUT
@@ -151,23 +151,23 @@ endfunction()
 function(SetModuleOutputPaths)
 # if(BUILD_EDITOR)
     set_target_properties(${TARGET_NAME} PROPERTIES
-            ARCHIVE_OUTPUT_DIRECTORY                "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
-            ARCHIVE_OUTPUT_DIRECTORY_DEBUG          "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
-            ARCHIVE_OUTPUT_DIRECTORY_RELEASE        "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
-            ARCHIVE_OUTPUT_DIRECTORY_RELWITHDEBINFO "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
-            ARCHIVE_OUTPUT_DIRECTORY_MINSIZEREL     "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
+            ARCHIVE_OUTPUT_DIRECTORY                "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
+            ARCHIVE_OUTPUT_DIRECTORY_DEBUG          "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
+            ARCHIVE_OUTPUT_DIRECTORY_RELEASE        "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
+            ARCHIVE_OUTPUT_DIRECTORY_RELWITHDEBINFO "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
+            ARCHIVE_OUTPUT_DIRECTORY_MINSIZEREL     "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
 
-            LIBRARY_OUTPUT_DIRECTORY                "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
-            LIBRARY_OUTPUT_DIRECTORY_DEBUG          "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
-            LIBRARY_OUTPUT_DIRECTORY_RELEASE        "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
-            LIBRARY_OUTPUT_DIRECTORY_RELWITHDEBINFO "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
-            LIBRARY_OUTPUT_DIRECTORY_MINSIZEREL     "${CMAKE_SOURCE_DIR}/Bin/Libs/$<CONFIG>"
+            LIBRARY_OUTPUT_DIRECTORY                "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
+            LIBRARY_OUTPUT_DIRECTORY_DEBUG          "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
+            LIBRARY_OUTPUT_DIRECTORY_RELEASE        "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
+            LIBRARY_OUTPUT_DIRECTORY_RELWITHDEBINFO "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
+            LIBRARY_OUTPUT_DIRECTORY_MINSIZEREL     "${ECL_ENGINE_DIR}/Bin/Libs/$<CONFIG>"
 
-            RUNTIME_OUTPUT_DIRECTORY                "${CMAKE_SOURCE_DIR}/Bin"
-            RUNTIME_OUTPUT_DIRECTORY_DEBUG          "${CMAKE_SOURCE_DIR}/Bin"
-            RUNTIME_OUTPUT_DIRECTORY_RELEASE        "${CMAKE_SOURCE_DIR}/Bin"
-            RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${CMAKE_SOURCE_DIR}/Bin"
-            RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL     "${CMAKE_SOURCE_DIR}/Bin"
+            RUNTIME_OUTPUT_DIRECTORY                "${ECL_ENGINE_DIR}/Bin"
+            RUNTIME_OUTPUT_DIRECTORY_DEBUG          "${ECL_ENGINE_DIR}/Bin"
+            RUNTIME_OUTPUT_DIRECTORY_RELEASE        "${ECL_ENGINE_DIR}/Bin"
+            RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${ECL_ENGINE_DIR}/Bin"
+            RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL     "${ECL_ENGINE_DIR}/Bin"
         )
     # else()
     #     set_target_properties(${CURRENT_DIR_NAME} PROPERTIES

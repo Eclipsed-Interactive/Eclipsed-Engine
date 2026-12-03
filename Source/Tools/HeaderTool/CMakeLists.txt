@@ -1,4 +1,4 @@
-include("${CMAKE_SOURCE_DIR}/CMake/common.cmake")
+include("${ECL_ENGINE_DIR}/CMake/common.cmake")
 
 set(TARGET_NAME "HeaderTool")
 

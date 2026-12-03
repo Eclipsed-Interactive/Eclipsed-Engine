@@ -1,11 +1,11 @@
-include("${CMAKE_SOURCE_DIR}/CMake/common.cmake")
+include("${ECL_ENGINE_DIR}/CMake/common.cmake")
 
 SetProjectKey(EclipsedEngine)
 GenerateCoreApiFile(ECL_API)
 
 CreateSharedProject()
 
-set(EXTRA_SOURCE_DIR "${CMAKE_SOURCE_DIR}/Source/Generated")
+set(EXTRA_SOURCE_DIR "${ECL_ENGINE_DIR}/Source/Generated")
 
 file(GLOB_RECURSE EXTRA_SOURCES CONFIGURE_DEPENDS
     "${EXTRA_SOURCE_DIR}/*.cpp"

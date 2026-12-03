@@ -1,8 +1,8 @@
-include("${CMAKE_SOURCE_DIR}/CMake/packaging.cmake")
-include("${CMAKE_SOURCE_DIR}/CMake/project.cmake")
-include("${CMAKE_SOURCE_DIR}/CMake/external_project.cmake")
-include("${CMAKE_SOURCE_DIR}/CMake/unit_tests.cmake")
-include("${CMAKE_SOURCE_DIR}/CMake/executable.cmake")
+include("${ECL_ENGINE_DIR}/CMake/packaging.cmake")
+include("${ECL_ENGINE_DIR}/CMake/project.cmake")
+include("${ECL_ENGINE_DIR}/CMake/external_project.cmake")
+include("${ECL_ENGINE_DIR}/CMake/unit_tests.cmake")
+include("${ECL_ENGINE_DIR}/CMake/executable.cmake")
 
 
 

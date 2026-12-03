@@ -25,7 +25,7 @@ set_target_properties(ImGui PROPERTIES
     UNITY_BUILD OFF
 
     ARCHIVE_OUTPUT_DIRECTORY
-        "${CMAKE_SOURCE_DIR}/Bin/Libs/Externals/$<CONFIG>"
+        "${ECL_ENGINE_DIR}/Bin/Libs/Externals/$<CONFIG>"
 
     VS_INTERMEDIATE_DIRECTORY
         "${CMAKE_BINARY_DIR}/Intermediate/ImGui"
