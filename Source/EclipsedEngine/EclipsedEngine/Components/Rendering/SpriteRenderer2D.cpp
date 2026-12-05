@@ -204,7 +204,7 @@ namespace Eclipse
 		if (gameObject->GetIsStatic())
 		{
 			Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
-			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &mySprite, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene);
+			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &mySprite, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene, GetZIndex());
 		}
 		else
 		{

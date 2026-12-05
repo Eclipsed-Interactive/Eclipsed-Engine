@@ -783,6 +783,13 @@ namespace Eclipse
 
 	void ComponentManager::RenderComponents()
 	{
+		const unsigned FrameToSortComponenets = 10;
+		static unsigned SortComponentsCounter = 0;
+		if (SortComponentsCounter++ % FrameToSortComponenets == 0)
+			SortComponentsThisFrame = true;
+		else
+			SortComponentsThisFrame = false;
+
 #ifdef ECL_EDITOR
 		SortUpdatePrioComponents();
 		for (auto& compList : myComponents)
@@ -792,6 +799,7 @@ namespace Eclipse
 		for (auto& renderLayer : myComponents)
 			for (auto& component : renderLayer.vector)
 				component->Render();
+
 	}
 
 	void ComponentManager::SortUpdatePrioComponents()

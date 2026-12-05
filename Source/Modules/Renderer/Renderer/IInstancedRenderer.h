@@ -18,16 +18,15 @@ namespace Eclipse
 
 	class MaterialBuffer;
 	class Texture;
+
+	class Material;
 }
 
 namespace Eclipse::Graphics
 {
 	struct InstancedRenderObject
 	{
-		TransformBuffer* TransformBuffer;
 		SpriteBuffer* SpriteBuffer;
-		MaterialBuffer* MaterialBuffer;
-		Texture* Sprite;
 
 		bool* IsInFrustumGame;
 		bool* IsInFrustumScene;
@@ -38,15 +37,30 @@ namespace Eclipse::Graphics
 	class IInstancedRenderer
 	{
 	public:
+		struct InstancedRenderEntry
+		{
+			int ZLayer;
+
+			MaterialBuffer* MaterialBuffer;
+			Texture* Sprite;
+
+			std::vector<InstancedRenderObject> RenderObjects;
+		};
+
 		virtual void Init() = 0;
-		virtual void AddRenderObject(TransformBuffer* aTransformBuffer, SpriteBuffer* aSpriteBuffer, MaterialBuffer* aMaterial, Texture* aSprite, int PixelPickColor, bool* IsInFrustumGame, bool* IsInFrustumScene) = 0;
-		virtual void ExecuteStaticRendering() = 0;
-		virtual void ExecutePixelPickingStaticRendering() = 0;
+		virtual void AddRenderObject(TransformBuffer* aTransformBuffer, SpriteBuffer* aSpriteBuffer, MaterialBuffer* aMaterial, Texture* aSprite, int PixelPickColor, bool* IsInFrustumGame, bool* IsInFrustumScene, int aZLayer) = 0;
+		virtual void ExecuteStaticRenderingBegin() = 0;
+		virtual void ExecuteStaticRenderingEnd() = 0;
+		virtual void ExecutePixelPickingStaticRenderingBegin() = 0;
+		virtual void ExecutePixelPickingStaticRenderingEnd() = 0;
+		virtual void ExecuteStaticRenderingForObject(Material* aMaterial, std::vector<InstancedRenderEntry>* RenderEntries) = 0;
 		void ClearList()
 		{
-			RenderComponents.clear();
+			BeginInstanceRenderEntries.clear();
+			EndInstanceRenderEntries.clear();
 		}
 
-		std::unordered_map<GUID, std::vector<InstancedRenderObject>, GUIDHash> RenderComponents;
+		std::vector<InstancedRenderEntry> BeginInstanceRenderEntries;
+		std::vector<InstancedRenderEntry> EndInstanceRenderEntries;
 	};
 }

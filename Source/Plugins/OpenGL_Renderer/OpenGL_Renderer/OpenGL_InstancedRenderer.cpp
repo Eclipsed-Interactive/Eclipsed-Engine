@@ -17,52 +17,100 @@ namespace Eclipse::Graphics::OpenGL
 		//myInstanceMaterial = Assets::AssetManager::LoadDefault<Assets::Material>(Assets::DefaultAssetType::MATERIAL_2D_INSTANCE_SPRITE);
 	}
 
-	void OpenGL_InstancedRenderer::AddRenderObject(TransformBuffer* aTransformBuffer, SpriteBuffer* aSpriteBuffer, MaterialBuffer* aMaterialBuffer, Texture* aSprite, int PixelPickColor, bool* IsInFrustumGame, bool* IsInFrustumScene)
+	void OpenGL_InstancedRenderer::AddRenderObject(TransformBuffer* aTransformBuffer, SpriteBuffer* aSpriteBuffer, MaterialBuffer* aMaterialBuffer, Texture* aSprite, int PixelPickColor, bool* IsInFrustumGame, bool* IsInFrustumScene, int aZLayer)
 	{
-		Sprite::InstanceTransform transform;
-		transform.Position = aTransformBuffer->Position;
-		transform.Scale = aTransformBuffer->Scale;
-		transform.Rotation = aTransformBuffer->Rotation;
-		transform.PixelPickColor = PixelPickColor;
-
-		GUID AssetID = {0};
+		GUID AssetID = { 0 };
 
 		if (aSprite->IsReady())
 			AssetID = aSprite->GetGUID();
-		
-		InstancedRenderObject& object = RenderComponents[AssetID].emplace_back();
-		object.TransformBuffer = aTransformBuffer;
+
+		std::vector<InstancedRenderEntry>* PtrToObjectList;
+
+		if (aZLayer > 0)
+			PtrToObjectList = &EndInstanceRenderEntries;
+		else
+			PtrToObjectList = &BeginInstanceRenderEntries;
+
+		InstancedRenderEntry* RenderEntry = nullptr;
+		for (auto& RenderObject : *PtrToObjectList)
+		{
+			if (RenderObject.ZLayer != aZLayer)
+				continue;
+			if (RenderObject.Sprite->GetGUID() != aSprite->GetGUID())
+				continue;
+			if (RenderObject.MaterialBuffer->color != aMaterialBuffer->color)
+				continue;
+
+			RenderEntry = &RenderObject;
+		}
+
+		if (!RenderEntry)
+		{
+			InstancedRenderEntry& InstanceRenderEntry = PtrToObjectList->emplace_back();
+			RenderEntry = &InstanceRenderEntry;
+		}
+
+		InstancedRenderObject& object = RenderEntry->RenderObjects.emplace_back();
 		object.SpriteBuffer = aSpriteBuffer;
-		object.MaterialBuffer = aMaterialBuffer;
-		object.Sprite = aSprite;
 		object.IsInFrustumGame = IsInFrustumGame;
 		object.IsInFrustumScene = IsInFrustumScene;
-		object.InstanceTransform = transform;
+
+		RenderEntry->MaterialBuffer = aMaterialBuffer;
+		RenderEntry->Sprite = aSprite;
+		RenderEntry->ZLayer = aZLayer;
+
+		memcpy(&object.InstanceTransform, aTransformBuffer, sizeof(Math::Vector2f) * 2 + sizeof(float));
+		object.InstanceTransform.PixelPickColor = PixelPickColor;
 	}
 
-	void OpenGL_InstancedRenderer::ExecuteStaticRendering()
+	void OpenGL_InstancedRenderer::ExecuteStaticRenderingBegin()
 	{
 		static Material myInstanceMaterial = Assets::GetInstancedSpriteMaterial();
 
+		ExecuteStaticRenderingForObject(&myInstanceMaterial, &BeginInstanceRenderEntries);
+	}
+
+	void OpenGL_InstancedRenderer::ExecuteStaticRenderingEnd()
+	{
+		static Material myInstanceMaterial = Assets::GetInstancedSpriteMaterial();
+
+		ExecuteStaticRenderingForObject(&myInstanceMaterial, &EndInstanceRenderEntries);
+	}
+
+	void OpenGL_InstancedRenderer::ExecutePixelPickingStaticRenderingBegin()
+	{
+		static Material PixelPickMaterial = Assets::GetInstancedPixelPickMaterial();
+
+		ExecuteStaticRenderingForObject(&PixelPickMaterial, &BeginInstanceRenderEntries);
+	}
+
+	void OpenGL_InstancedRenderer::ExecutePixelPickingStaticRenderingEnd()
+	{
+		static Material PixelPickMaterial = Assets::GetInstancedPixelPickMaterial();
+
+		ExecuteStaticRenderingForObject(&PixelPickMaterial, &EndInstanceRenderEntries);
+	}
+
+	void OpenGL_InstancedRenderer::ExecuteStaticRenderingForObject(Material* aMaterial, std::vector<InstancedRenderEntry>* RenderEntries)
+	{
 		auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
 		auto* graphicsDevice = Graphics::RendererManager::GetRenderer().GetDevice();
 
-		for (auto& [AssetID, RenderVector] : RenderComponents)
+		for (auto& RenderVector : *RenderEntries)
 		{
-			if (RenderVector.empty())
-				continue;
+			aMaterial->Bind();
+			if (RenderVector.Sprite->IsReady())
+				RenderVector.Sprite->Bind();
 
-			InstancedRenderObject& FirstRenderObject = RenderVector.back();
+			//SpriteBuffer GraphicsSpriteBuffer;
+			//GraphicsSpriteBuffer.mirrored = { 1, 1 };
+			//GraphicsSpriteBuffer.spriteScaleMultiplier = { 0, 0 };
+			//buffer->SetOrCreateBuffer(Graphics::GraphicsBufferEnum::g_SpriteBuffer, 3, RenderVector.SpriteBuffer);
 
-			myInstanceMaterial.Bind();
-			if (FirstRenderObject.Sprite->IsReady())
-				FirstRenderObject.Sprite->Bind();
-
-			buffer->SetOrCreateBuffer(Graphics::GraphicsBufferEnum::g_SpriteBuffer, 3, FirstRenderObject.SpriteBuffer);
-			buffer->SetOrCreateBuffer(Graphics::GraphicsBufferEnum::g_MaterialBuffer, 5, FirstRenderObject.MaterialBuffer);
+			buffer->SetOrCreateBuffer(Graphics::GraphicsBufferEnum::g_MaterialBuffer, 5, RenderVector.MaterialBuffer);
 
 			std::vector<Sprite::InstanceTransform> instanceTransform;
-			for (auto& RenderComponent : RenderVector)
+			for (auto& RenderComponent : RenderVector.RenderObjects)
 			{
 #ifdef ECL_EDITOR
 				auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
@@ -85,41 +133,6 @@ namespace Eclipse::Graphics::OpenGL
 
 				instanceTransform.emplace_back(RenderComponent.InstanceTransform);
 			}
-
-			Graphics::IRenderer& renderer = Graphics::RendererManager::GetRenderer();
-
-			glBindBuffer(GL_ARRAY_BUFFER, renderer.GetDrawer()->mySprite->GetInstanceVBOID());
-			glBufferData(GL_ARRAY_BUFFER, instanceTransform.size() * sizeof(Sprite::InstanceTransform), instanceTransform.data(), GL_DYNAMIC_DRAW);
-
-			unsigned VBOID = renderer.GetDrawer()->mySprite->GetSpriteBufferID();
-			glBindVertexArray(VBOID);
-			glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0, instanceTransform.size());
-			glBindVertexArray(0);
-		}
-	}
-	void OpenGL_InstancedRenderer::ExecutePixelPickingStaticRendering()
-	{
-		static Material PixelPickMaterial = Assets::GetInstancedPixelPickMaterial();
-
-		auto* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
-		auto* graphicsDevice = Graphics::RendererManager::GetRenderer().GetDevice();
-
-		for (auto& [AssetID, RenderVector] : RenderComponents)
-		{
-			if (RenderVector.empty())
-				continue;
-
-			InstancedRenderObject& FirstRenderObject = RenderVector.back();
-
-			PixelPickMaterial.Bind();
-			if (FirstRenderObject.Sprite->IsReady())
-				FirstRenderObject.Sprite->Bind();			
-
-			buffer->SetOrCreateBuffer(Graphics::GraphicsBufferEnum::g_MaterialBuffer, 5, FirstRenderObject.MaterialBuffer);
-
-			std::vector<Sprite::InstanceTransform> instanceTransform;
-			for (auto& RenderComponent : RenderVector)
-				instanceTransform.emplace_back(RenderComponent.InstanceTransform);
 
 			Graphics::IRenderer& renderer = Graphics::RendererManager::GetRenderer();
 

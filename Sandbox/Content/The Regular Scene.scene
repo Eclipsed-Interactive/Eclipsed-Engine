@@ -2,13 +2,13 @@
     "name": "The Regular Scene",
     "id": "a2eafd27ffe1761b0ab204adbf159333",
     "objects": [
-        "ad27086ce5840b3117f3cddedd2f7b82",
         "d1788b6f67fd475bb85cd1e4e5123c72",
-        "515aa0f946cbbeae8c4b594c2ad735fc",
-        "161b11861b5a8b7d24d0d0a8b229d284",
+        "ad27086ce5840b3117f3cddedd2f7b82",
         "057ef8279fbba136be3b15e318865378",
+        "161b11861b5a8b7d24d0d0a8b229d284",
+        "515aa0f946cbbeae8c4b594c2ad735fc",
         "31a7a4b13e5561acd537e5c5b2978d59",
-        "4165c03fe136ff943d6b4bca1e73a446",
-        "85d665befb7362df2afc08d6f034bd2e"
+        "85d665befb7362df2afc08d6f034bd2e",
+        "4165c03fe136ff943d6b4bca1e73a446"
     ]
 }

@@ -225,6 +225,7 @@ namespace Eclipse
 	void Engine::Render()
 	{
 		ComponentManager::RenderComponents();
+		Graphics::RendererManager::GetRenderer().GetDebugDrawer()->Render();
 
 		auto device = Graphics::RendererManager::GetRenderer().GetDevice();
 

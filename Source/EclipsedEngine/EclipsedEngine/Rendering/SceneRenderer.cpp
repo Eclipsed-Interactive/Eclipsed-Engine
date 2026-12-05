@@ -81,10 +81,15 @@ namespace Eclipse::Rendering
 		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 		device->BindFrameBuffer(GameFrameBuffer.frameBufferIndex);
 		device->Clear(Graphics::ClearFlags::Color, Camera::MainCamera->ClearColor);
-		commandListManager->GetSpriteCommandList().Execute();
 
 		Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
-		InstancedRenderer->ExecuteStaticRendering();
+		InstancedRenderer->ExecuteStaticRenderingBegin();
+
+		commandListManager->GetSpriteCommandList().Execute();
+
+		InstancedRenderer->ExecuteStaticRenderingEnd();
+
+		commandListManager->GetDebugDrawCommandList().Execute();
 	}
 
 	void SceneRenderer::RenderShadowSprites()
@@ -93,17 +98,17 @@ namespace Eclipse::Rendering
 		device->BindFrameBuffer(ShadowsFrameBuffer.frameBufferIndex);
 		device->Clear(Graphics::ClearFlags::Color, { 0.f, 0.f, 0.f, 0.f });
 
+		Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
+		InstancedRenderer->ExecuteStaticRenderingBegin();
+
 		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 		commandListManager->GetSpriteCommandList().Execute();
 
-		Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
-		InstancedRenderer->ExecuteStaticRendering();
+		InstancedRenderer->ExecuteStaticRenderingEnd();
 	}
 
 	void SceneRenderer::RenderComposite()
 	{
-		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
-
 		Eclipse::Graphics::IGraphicsDevice* device = Graphics::RendererManager::GetRenderer().GetDevice();
 		device->BindFrameBuffer(GameFrameBuffer.frameBufferIndex);
 		device->SetBlendMode(Graphics::BlendMode::Multiply);

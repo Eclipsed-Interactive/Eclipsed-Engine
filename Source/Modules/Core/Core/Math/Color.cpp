@@ -20,6 +20,15 @@ namespace Eclipse::Math
 		return col;
 	}
 
+	bool Eclipse::Math::Color::operator==(const Math::Color& other) const
+	{
+		return 
+			r == other.r && 
+			g == other.g && 
+			b == other.b && 
+			a == other.a;
+	}
+
 	Color::Color(int aHexValue)
 	{
 		r = ((aHexValue >> 16) & 0xFF) / oneOver255;
@@ -29,7 +38,7 @@ namespace Eclipse::Math
 
 	int32_t Color::GetHexValue()
 	{
-		uint32_t R = static_cast<uint32_t>(r * 255.f + 0.5f);  // round, not truncate
+		uint32_t R = static_cast<uint32_t>(r * 255.f + 0.5f);
 		uint32_t G = static_cast<uint32_t>(g * 255.f + 0.5f);
 		uint32_t B = static_cast<uint32_t>(b * 255.f + 0.5f);
 		uint32_t A = static_cast<uint32_t>(a * 255.f + 0.5f);

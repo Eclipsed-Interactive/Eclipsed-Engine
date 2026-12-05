@@ -1,7 +1,7 @@
 {
     "id": "85d665befb7362df2afc08d6f034bd2e",
     "name": "New Sprite",
-    "static": false,
+    "static": true,
     "version": 0,
     "parent": "161b11861b5a8b7d24d0d0a8b229d284",
     "components": [

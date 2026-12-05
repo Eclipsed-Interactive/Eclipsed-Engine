@@ -250,11 +250,13 @@ void Eclipse::Editor::SceneView::SpriteSelector()
 	editorBuffer->PixelPicking = 1;
 	editorBuffer->IsSceneView = 1;
 
+	Renderer.GetInstancedRendering()->ExecutePixelPickingStaticRenderingBegin();
+
 	Graphics::CommandListManager* commandListManager = Renderer.GetCommandListManager();
 	commandListManager->GetSpriteCommandList().Execute();
 	commandListManager->GetUICommandList().Execute();
 	
-	Renderer.GetInstancedRendering()->ExecutePixelPickingStaticRendering();
+	Renderer.GetInstancedRendering()->ExecutePixelPickingStaticRenderingEnd();
 
 
 	Math::Vector2i MousePosition = GetSceneViewMousePosition();
@@ -444,15 +446,16 @@ void Eclipse::Editor::SceneView::RenderSceneView()
 	device->BindFrameBuffer(SceneBuffer.frameBufferIndex);
 	device->Clear(Graphics::ClearFlags::Color, ClearColor);
 
+	Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
+	InstancedRenderer->ExecuteStaticRenderingBegin();
+
 	Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 	commandListManager->GetSpriteCommandList().Execute();
 	commandListManager->GetUICommandList().Execute();
 
-	Graphics::RendererManager::GetRenderer().GetDebugDrawer()->Render();
-	commandListManager->GetDebugDrawCommandList().Execute();
+	InstancedRenderer->ExecuteStaticRenderingEnd();
 
-	Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
-	InstancedRenderer->ExecuteStaticRendering();
+	commandListManager->GetDebugDrawCommandList().Execute();
 }
 
 void Eclipse::Editor::SceneView::Draw()

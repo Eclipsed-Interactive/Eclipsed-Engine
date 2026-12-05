@@ -1,15 +1,15 @@
 {
     "id": "31a7a4b13e5561acd537e5c5b2978d59",
     "name": "New Sprite",
-    "static": false,
+    "static": true,
     "version": 0,
     "components": [
         {
             "component_type_str": "Transform2D",
             "fields": {
                 "position": {
-                    "x": 0.19336578249931335,
-                    "y": -0.3885185718536377
+                    "x": -0.06369438767433167,
+                    "y": 0.0283353328704834
                 },
                 "rotation": -34.0,
                 "scale": {
@@ -37,7 +37,7 @@
                     "x": false,
                     "y": false
                 },
-                "zIndex": 0
+                "zIndex": 7
             }
         },
         {
