@@ -100,6 +100,7 @@ namespace Eclipse
         Math::Vector2f MinBounds;
         Math::Vector2f MaxBounds;
 
+        Texture SavedTextureFromMaterial;
     private:
         [[SerializeField, OnChange(OnChangeSprite)]]
         Texture mySprite;
