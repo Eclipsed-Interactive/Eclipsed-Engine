@@ -22,13 +22,13 @@
             "component_type_str": "SpriteRenderer2D",
             "fields": {
                 "myColor": {
-                    "r": 0.529411792755127,
+                    "r": 1.0,
                     "g": 1.0,
-                    "b": 0.8549019694328308,
+                    "b": 1.0,
                     "a": 1.0
                 },
                 "myMaterial": {
-                    "guid": "9d7428a3dd999e836c610f2324708218"
+                    "guid": "7303c006a4e4649cd91e4d4a550c1bc7"
                 },
                 "mySprite": {
                     "guid": ""

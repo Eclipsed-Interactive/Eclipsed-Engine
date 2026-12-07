@@ -1,12 +1,12 @@
 {
     "cereal_class_version": 0,
-    "vertex_shader": "9b0c20e9d01f8035b8c316dea125278a",
+    "vertex_shader": "64d0de85685b684a17df281c8276d689",
     "pixel_shader": "28efd5696e1a8c40bb8ce691e9a933b1",
-    "texture": "4af3e1079a42f02742ca2742cded45c6",
+    "texture": "ee94e50942636f67def967d4fb02df33",
     "color": {
-        "r": 0.12293746322393417,
-        "g": 0.3105263113975525,
-        "b": 0.12094182521104813,
+        "r": 0.9086021184921265,
+        "g": 0.39079660177230835,
+        "b": 0.39079660177230835,
         "a": 1.0
     }
 }

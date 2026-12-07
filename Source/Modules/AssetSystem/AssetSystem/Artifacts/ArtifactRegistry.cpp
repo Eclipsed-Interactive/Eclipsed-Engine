@@ -12,6 +12,12 @@ namespace Eclipse::AssetSystem
 	
 	bool ArtifactRegistry::Contains(const GUID& aGuid)
 	{
+		for (auto it = providers.begin(); it != providers.end(); ++it)
+		{
+			if ((*it)->Contains(aGuid))
+				return true;
+		}
+
 		return false;
 	}
 	

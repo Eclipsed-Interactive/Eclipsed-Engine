@@ -7,6 +7,8 @@
 #include <rapidjson/document.h>
 #include <Serialization/Serialization.hpp>
 
+#include <AssetSystem/Artifacts/ArtifactRegistry.h>
+
 namespace Eclipse::AssetSystem
 {
 	namespace
@@ -15,7 +17,18 @@ namespace Eclipse::AssetSystem
 		{
 			GUID guid;
 			if (obj.HasMember(key) && obj[key].IsString() && obj[key].GetStringLength() > 0)
-				guid.FromString(obj[key].GetString());
+			{
+				const std::string asset = obj[key].GetString();
+				if (asset.size() != 32)
+				{
+					ArtifactRegistry::TryGetGuid(asset, guid);
+				}
+				else
+				{
+					guid.FromString(asset);
+					AssetSystem::ArtifactRegistry::Contains(guid);
+				}
+			}
 
 			return guid;
 		}

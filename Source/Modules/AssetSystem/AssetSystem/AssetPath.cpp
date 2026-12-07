@@ -10,7 +10,7 @@ namespace Eclipse::AssetSystem
 		myFileName = aRelativePath.filename().generic_string();
 		myRelativePath = aRelativePath.parent_path().generic_string();
 
-		myVirtualPath = myScheme + "://" + myRelativePath + "/" + myFileName;
+		myVirtualPath = myScheme + "://" + aRelativePath.generic_string();
 	}
 
 	AssetPath::AssetPath(const char* aVirtualPath)

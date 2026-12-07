@@ -9,7 +9,10 @@ namespace Eclipse::AssetSystem
 
 	bool LooseProvider::Contains(const GUID& aGuid) const
 	{
-		return false;
+		if (!index.TryGetPath(aGuid)) return false;
+
+		const std::string guidStr = aGuid.ToString();
+		return std::filesystem::exists(artifactLocation / guidStr.substr(0, 2) / guidStr);
 	}
 	
 	bool LooseProvider::Read(const GUID& aGuid, std::vector<Byte>& outBytes) const

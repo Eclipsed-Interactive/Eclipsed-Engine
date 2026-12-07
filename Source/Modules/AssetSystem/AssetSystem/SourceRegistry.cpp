@@ -114,14 +114,17 @@ namespace Eclipse::AssetSystem
 			const GUID guid = meta->GUID();
 			aMount.pathToGuid[VirtualPath(aMount, assetPath)] = guid;
 
-			if (NeedsImporting(aMount, *meta))
-				AssetImporterd::Import(aMount, meta);
-
 			auto existing = aMount.metas.find(guid);
 			if (existing != aMount.metas.end()) delete existing->second;
 			aMount.metas[guid] = meta;
 
 			aMount.provider->Index().Add(guid, meta->VirtualPath());
+		}
+		
+		for (auto& [guid, meta] : aMount.metas)
+		{
+			if (NeedsImporting(aMount, *meta))
+				AssetImporterd::Import(aMount, meta);
 		}
 	}
 

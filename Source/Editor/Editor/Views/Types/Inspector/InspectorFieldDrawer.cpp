@@ -31,6 +31,7 @@
 #include <AssetSystem/Assets/Types/AudioClip.h>
 #include <AssetSystem/Assets/Types/Material.h>
 #include <AssetSystem/Assets/Types/Texture.h>
+#include <AssetSystem/Assets.h>
 
 namespace Eclipse::Editor
 {
@@ -120,7 +121,7 @@ namespace Eclipse::Editor
 				else if (ImGui::IsItemHovered()) color = ImGui::GetColorU32(ImGuiCol_FrameBgHovered);
 
 				drawList->AddRectFilled(fieldMin, fieldMax, color, style.FrameRounding, ImDrawFlags_RoundCornersLeft);
-				ImGui::RenderTextClipped(ImVec2(fieldMin.x + style.FramePadding.x, fieldMin.y), 
+				ImGui::RenderTextClipped(ImVec2(fieldMin.x + style.FramePadding.x, fieldMin.y),
 					ImVec2(fieldMax.x - style.FramePadding.x, fieldMax.y),
 					label.c_str(), nullptr, nullptr, ImVec2(0.f, 0.5f));
 
@@ -148,10 +149,10 @@ namespace Eclipse::Editor
 
 			{ // Clear button
 				const bool clicked = ImGui::InvisibleButton("##clear", btnSize);
-				
+
 				auto color = ImGui::GetColorU32(ImGuiCol_Button);
 
-				if(ImGui::IsItemActive()) color = ImGui::GetColorU32(ImGuiCol_ButtonActive);
+				if (ImGui::IsItemActive()) color = ImGui::GetColorU32(ImGuiCol_ButtonActive);
 				else if (ImGui::IsItemHovered()) color = ImGui::GetColorU32(ImGuiCol_ButtonHovered);
 
 				drawList->AddRectFilled(btnMin, btnMax, color, style.FrameRounding, ImDrawFlags_RoundCornersRight);
@@ -167,6 +168,17 @@ namespace Eclipse::Editor
 			ImGui::PopID();
 
 			return changed;
+		}
+
+		std::string GetAssetDisplayName(const GUID& guid)
+		{
+			if (guid.IsEmpty()) return "None";
+
+			std::filesystem::path path;
+			if (Assets::TryGetFull(guid, path))
+				return path.stem().string();
+
+			return "Missing (" + path.generic_string() + ")";
 		}
 	}
 
@@ -184,7 +196,81 @@ namespace Eclipse::Editor
 
 	bool InspectorFieldDrawer::DrawGuidField(GUID& aGuid, const char* aDnd)
 	{
-		return false;
+		bool changed = false;
+		ImGui::PushID(&aGuid);
+
+		ImDrawList* drawList = ImGui::GetWindowDrawList();
+		const ImGuiStyle& style = ImGui::GetStyle();
+
+		const float height = ImGui::GetFrameHeight();
+		const ImVec2 btnSize(height, height);
+
+		const ImVec2 start = ImGui::GetCursorScreenPos();
+		const float rightEdge = start.x + ImGui::GetContentRegionAvail().x;
+
+		const ImVec2 fieldMin = start;
+		const ImVec2 fieldMax(rightEdge - btnSize.x, start.y + height);
+		const ImVec2 fieldSize(fieldMax.x - fieldMin.x, height);
+
+		{ // Field
+			const std::string label = GetAssetDisplayName(aGuid);
+
+			ImGui::InvisibleButton("##field", fieldSize);
+
+			auto color = ImGui::GetColorU32(ImGuiCol_FrameBg);
+			if (ImGui::IsItemActive())       color = ImGui::GetColorU32(ImGuiCol_FrameBgActive);
+			else if (ImGui::IsItemHovered()) color = ImGui::GetColorU32(ImGuiCol_FrameBgHovered);
+
+			if (!aGuid.IsEmpty() && ImGui::IsItemHovered())
+				ImGui::SetTooltip("%s", aGuid.ToString().c_str());
+
+			drawList->AddRectFilled(fieldMin, fieldMax, color, style.FrameRounding, ImDrawFlags_RoundCornersLeft);
+			ImGui::RenderTextClipped(ImVec2(fieldMin.x + style.FramePadding.x, fieldMin.y),
+				ImVec2(fieldMax.x - style.FramePadding.x, fieldMax.y),
+				label.c_str(), nullptr, nullptr, ImVec2(0.f, 0.5f));
+
+			if (ImGui::BeginDragDropTarget())
+			{
+				if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload(aDnd))
+				{
+					const std::string guidStr(static_cast<const char*>(payload->Data), payload->DataSize);
+					GUID newGuid;
+					newGuid.FromString(guidStr);
+
+					if (!newGuid.IsEmpty() && newGuid != aGuid)
+					{
+						aGuid = newGuid;
+						changed = true;
+					}
+				}
+				ImGui::EndDragDropTarget();
+			}
+		}
+
+		const ImVec2 btnMin(rightEdge - btnSize.x, start.y);
+		const ImVec2 btnMax(rightEdge, start.y + height);
+		ImGui::SetCursorScreenPos(btnMin);
+
+		{ // Clear button
+			const bool clicked = ImGui::InvisibleButton("##clear", btnSize);
+
+			auto color = ImGui::GetColorU32(ImGuiCol_Button);
+			if (ImGui::IsItemActive())       color = ImGui::GetColorU32(ImGuiCol_ButtonActive);
+			else if (ImGui::IsItemHovered()) color = ImGui::GetColorU32(ImGuiCol_ButtonHovered);
+
+			drawList->AddRectFilled(btnMin, btnMax, color, style.FrameRounding, ImDrawFlags_RoundCornersRight);
+			ImGui::RenderTextClipped(btnMin, btnMax, ICON_FA_XMARK, nullptr, nullptr, ImVec2(0.5f, 0.5f));
+
+			if (clicked && !aGuid.IsEmpty())
+			{
+				aGuid = {};
+				changed = true;
+			}
+		}
+
+		ImGui::PopID();
+
+		return changed;
 	}
 
 
