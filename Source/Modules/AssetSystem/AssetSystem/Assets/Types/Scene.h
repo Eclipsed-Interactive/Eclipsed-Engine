@@ -26,6 +26,7 @@ namespace Eclipse
 
 	public:
 		[[nodiscard]] std::string_view GetJson() const;
+		[[nodiscard]] bool IsEmbedded() const;
 
 	public:
 		[[nodiscard]] bool IsReady() const;

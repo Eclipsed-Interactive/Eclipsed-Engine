@@ -13,6 +13,7 @@
 
 #include "AssetSystem/SourceMount.hpp"
 #include "AssetSystem/MetaData/TextureMeta.h"
+#include "AssetSystem/MetaData/SceneMeta.h"
 #include <AssetSystem/SourceMount.hpp>
 
 namespace Eclipse::AssetSystem
@@ -27,6 +28,7 @@ namespace Eclipse::AssetSystem
 		switch (GetAssetTypeFromExtension(aSource.extension().string()))
 		{
 		case AssetType::Texture: return new TextureMeta;
+		case AssetType::Scene: return new SceneMeta;
 		default: break;
 		}
 

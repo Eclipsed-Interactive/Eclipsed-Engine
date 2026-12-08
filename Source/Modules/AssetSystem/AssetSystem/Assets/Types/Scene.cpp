@@ -18,6 +18,11 @@ namespace Eclipse
 		return myData->json;
 	}
 
+	bool Scene::IsEmbedded() const
+	{
+		return myData->isEmbedded;
+	}
+
 	bool Scene::IsReady() const
 	{
 		return myData != nullptr;
