@@ -198,13 +198,21 @@ namespace Eclipse
 
 		Graphics::CommandListManager* commandListManager = Graphics::RendererManager::GetRenderer().GetCommandListManager();
 
-		commandListManager->GetSpriteCommandList().Enqueue([this]() { CheckInFrustum(); });
-		RemakeFrustumBox();
+		commandListManager->GetSpriteCommandList().Enqueue([this]() { RemakeFrustumBox(); CheckInFrustum(); });
+		
 
 		if (gameObject->GetIsStatic())
 		{
 			Graphics::IInstancedRenderer* InstancedRenderer = Graphics::RendererManager::GetRenderer().GetInstancedRendering();
-			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &mySprite, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene, GetZIndex());
+
+			if (mySprite.IsReady())
+				SavedTextureFromMaterial = mySprite;
+			else
+			{
+				SavedTextureFromMaterial = GetMaterial().GetTexture();
+			}
+
+			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &SavedTextureFromMaterial, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene, GetZIndex());
 		}
 		else
 		{
