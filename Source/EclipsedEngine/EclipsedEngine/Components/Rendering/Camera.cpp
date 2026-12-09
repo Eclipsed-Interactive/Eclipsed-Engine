@@ -50,11 +50,11 @@ namespace Eclipse
 			created = true;
 		}
 
-		Math::Vector2f Position = gameObject->transform->GetPosition();
-		Math::Vector2f Scale = { 1.7777f, 1.f };
+		//Math::Vector2f Position = gameObject->transform->GetPosition();
+		//Math::Vector2f Scale = { 1.7777f, 1.f };
 
-		minBoundsWorld = Position - Scale;
-		maxBoundsWorld = Position + Scale;
+		//minBoundsWorld = Position - Scale;
+		//maxBoundsWorld = Position + Scale;
 
 		OnDrawGizmos();
 	}
@@ -65,7 +65,7 @@ namespace Eclipse
 		{
 			Math::Vector2f Position = gameObject->transform->GetPosition();
 			float Rotation = gameObject->transform->GetRotation();
-			Math::Vector2f Scale = { 1.7777f, 1.f };
+			Math::Vector2f Scale = { ResolutionRatio, 1.f };
 
 			//DebugDrawer::DrawSquareMinMax(minBoundsWorld, maxBoundsWorld, Math::Color(0.9f, 0.9f, 0.9f, 1.f));
 			DebugDrawer::DrawSquare(Position, Rotation, Scale, Math::Color(0.9f, 0.9f, 0.9f, 1.f));
