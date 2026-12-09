@@ -16,12 +16,18 @@ namespace Eclipse::Editor
 
 		void SetID(std::string id);
 
+		virtual void PreDraw() {}
 		virtual void Draw() = 0;
+		virtual void PostDraw() {}
 
 		virtual void OnOpen() {}
 		virtual void OnClose() {}
 
 		virtual const char* GetName() const = 0;
+
+		virtual void PreUpdate() {}
+		virtual void Update() {}
+		virtual void PostUpdate() {}
 
 	protected:
 		void Indent(int indent);
