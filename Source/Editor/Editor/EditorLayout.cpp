@@ -59,6 +59,18 @@ namespace Eclipse::Editor
 
 	}
 
+	void EditorLayout::Update()
+	{
+		for (auto* instance : activeViews)
+		{
+			instance->view->PreUpdate();
+			instance->view->Update();
+			instance->view->PostUpdate();
+		}
+
+
+	}
+
 	void EditorLayout::Draw()
 	{
 		PROFILE_SCOPED;
@@ -98,7 +110,9 @@ namespace Eclipse::Editor
 				&instance->open,
 				flags))
 			{
+				instance->view->PreDraw();
 				instance->view->Draw();
+				instance->view->PostDraw();
 			}
 
 			ImGui::End();

@@ -39,6 +39,7 @@ namespace Eclipse
 			void OnPreInit() override;
 			void OnInit() override;
 
+			void OnUpdate() override;
 			void OnBeginFrame() override;
 			void OnPreBeginFrame() override;
 			void OnEndFrame() override;
@@ -72,6 +73,11 @@ namespace Eclipse::Editor
 		StatusBar::Draw();
 		DockSpace::Draw();
 		EditorLayout::Draw();
+	}
+
+	void EditorApp::OnUpdate()
+	{
+		EditorLayout::Update();
 	}
 
 	void EditorApp::OnBeginFrame()
