@@ -36,6 +36,8 @@ namespace Eclipse
         static inline bool DrawCameraGizmos = true;
         static inline Camera* MainCamera = nullptr;
 
+        float ResolutionRatio;
+
     private:
         bool created;
 

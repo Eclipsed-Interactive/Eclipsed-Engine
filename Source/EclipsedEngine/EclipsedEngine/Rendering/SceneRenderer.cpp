@@ -88,8 +88,6 @@ namespace Eclipse::Rendering
 		commandListManager->GetSpriteCommandList().Execute();
 
 		InstancedRenderer->ExecuteStaticRenderingEnd();
-
-		commandListManager->GetDebugDrawCommandList().Execute();
 	}
 
 	void SceneRenderer::RenderShadowSprites()

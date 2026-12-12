@@ -75,7 +75,10 @@ namespace Eclipse::Editor
 
 		Camera* camera = nullptr;
 		if (MainSingleton::Exists<Camera>())
+		{
 			camera = MainSingleton::GetPointer<Camera>();
+			camera->ResolutionRatio = ActiveResolutionRatios.x;
+		}
 
 		bool NoCameraInScene = !Rendering::SceneRenderer::Render();
 
