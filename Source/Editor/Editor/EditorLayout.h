@@ -15,6 +15,7 @@ namespace Eclipse::Editor
 
 		static void EndFrame();
 
+        static void Update();
 		static void Draw();
 		static void OpenLayout(std::string_view layoutName);
 
@@ -26,7 +27,6 @@ namespace Eclipse::Editor
     public:
         static void SaveLayout(const char* layoutPath);
 		static void SaveNewLayout(std::string_view layoutName);
-
 
     public:
         static bool LoadLayout(const char* layout);
