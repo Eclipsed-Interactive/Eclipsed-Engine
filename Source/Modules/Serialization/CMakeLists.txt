@@ -3,7 +3,7 @@ include("${ECL_ENGINE_DIR}/CMake/common.cmake")
 SetProjectKey(Serialization)
 GenerateCoreApiFile(SERIALIZATION_API)
 
-CreateSharedProject()
+GenerateProject()
 
 target_link_libraries(Serialization PUBLIC 
     Core 

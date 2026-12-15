@@ -260,7 +260,10 @@ namespace Eclipse
 		if (mySprite.IsReady())
 			mySprite.Bind();
 #else
-		graphicsDevice->BindMaterial(material);
+		//graphicsDevice->BindMaterial(material);
+		myMaterial.Bind();
+		if (mySprite.IsReady())
+			mySprite.Bind();
 #endif
 
 		//Math::Vector2f scaleMultiplier;

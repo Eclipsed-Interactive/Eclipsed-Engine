@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION "4.0.0")
 
 set(ECL_ENGINE_DIR "${CMAKE_CURRENT_SOURCE_DIR}" CACHE INTERNAL "Eclipsed engine root")
 
+set(GAME_PROJECT_DIR "${ECL_ENGINE_DIR}/Sandbox" CACHE STRING "Root of the game project (Content/, Generated/, Settings/)")
+get_filename_component(GAME_NAME "${GAME_PROJECT_DIR}" NAME)
+
 # Enable optimisation in debug
 #cmake_policy(SET CMP0184 NEW)
 #set(CMAKE_MSVC_RUNTIME_CHECKS "")
@@ -27,7 +30,7 @@ else()
     include(CMake/generate/game.cmake)
 endif()
 
-project(${PROJ_NAME} LANGUAGES C CXX CSharp)
+project(${PROJ_NAME} LANGUAGES ${PROJ_LANGUAGES})
 
 set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
 
@@ -66,7 +69,6 @@ else()
     add_compile_definitions("CONTENT_PATH=\"${CMAKE_SOURCE_DIR}\"")
 endif()
 
-
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Core)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Audio)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/AssetSystem)
@@ -79,7 +81,15 @@ add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Networking)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Serialization)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/EclipsedEngine)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/EclipsedEntry)
-add_subdirectory(${ECL_ENGINE_DIR}/Source/Editor)
+
+if(BUILD_EDITOR)
+    add_subdirectory(${ECL_ENGINE_DIR}/Source/Editor)
+else()
+    add_subdirectory("${GAME_PROJECT_DIR}" "${CMAKE_BINARY_DIR}/Game")
+
+    target_link_libraries(EclipsedEntry PRIVATE ${GAME_NAME})
+    target_link_options(EclipsedEntry PRIVATE "/WHOLEARCHIVE:$<TARGET_FILE:${GAME_NAME}>")
+endif()
 
 file(GLOB SUBDIRS LIST_DIRECTORIES true
     "${CMAKE_CURRENT_SOURCE_DIR}/Source/Plugins/*"
@@ -91,36 +101,41 @@ foreach(DIR ${SUBDIRS})
         string(REPLACE "-" "_" DIR_NAME "${DIR_NAME}")
 
         add_subdirectory("${DIR}")
-  
-        add_dependencies(Editor ${DIR_NAME})
+
+        if(BUILD_EDITOR)
+            add_dependencies(Editor ${DIR_NAME})
+        endif()
     endif()
 endforeach()
 
 
 
+if(BUILD_EDITOR)
+    file(GLOB SUBDIRS LIST_DIRECTORIES true
+        "${CMAKE_CURRENT_SOURCE_DIR}/Source/Tools/*"
+    )
 
-# Load tools
-file(GLOB SUBDIRS LIST_DIRECTORIES true
-    "${CMAKE_CURRENT_SOURCE_DIR}/Source/Tools/*"
-)
+    foreach(DIR ${SUBDIRS})
+        if(IS_DIRECTORY "${DIR}")
+            get_filename_component(DIR_NAME "${DIR}" NAME)
+            string(REPLACE "-" "_" DIR_NAME "${DIR_NAME}")
 
-foreach(DIR ${SUBDIRS})
-    if(IS_DIRECTORY "${DIR}")
-        get_filename_component(DIR_NAME "${DIR}" NAME)
-        string(REPLACE "-" "_" DIR_NAME "${DIR_NAME}")
+            add_subdirectory("${DIR}")
 
-        add_subdirectory("${DIR}")
-  
-        add_dependencies(Editor ${DIR_NAME})
-    endif()
-endforeach()
+            add_dependencies(Editor ${DIR_NAME})
+        endif()
+    endforeach()
 
-
-
-set_property(
-    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    PROPERTY VS_STARTUP_PROJECT Editor
-)
+    set_property(
+        DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        PROPERTY VS_STARTUP_PROJECT Editor
+    )
+else()
+    set_property(
+        DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        PROPERTY VS_STARTUP_PROJECT EclipsedEntry
+    )
+endif()
 
 # foreach(_tgt ALL_BUILD ZERO_CHECK)
 #     if(TARGET ${_tgt})
@@ -149,5 +164,7 @@ if(CMAKE_GENERATOR MATCHES "Visual Studio")
         "IntDir=${CMAKE_BINARY_DIR}/Intermediate/$(MSBuildProjectName)/$(Platform)/$(Configuration)/"
     )
 endif()
-include(CMake/packaging.cmake)
-InstallCMakePackage()
+if(BUILD_EDITOR)
+    include(CMake/packaging.cmake)
+    InstallCMakePackage()
+endif()

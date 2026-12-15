@@ -3,7 +3,7 @@ include("${ECL_ENGINE_DIR}/CMake/common.cmake")
 SetProjectKey(EclipsedEngine)
 GenerateCoreApiFile(ECL_API)
 
-CreateSharedProject()
+GenerateProject()
 
 set(EXTRA_SOURCE_DIR "${ECL_ENGINE_DIR}/Source/Generated")
 

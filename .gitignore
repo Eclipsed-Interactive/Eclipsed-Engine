@@ -5,3 +5,5 @@
 *.slnx
 .vs/
 .vscode
+
+*.lib

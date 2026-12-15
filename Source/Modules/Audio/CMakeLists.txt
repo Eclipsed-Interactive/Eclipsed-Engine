@@ -3,7 +3,7 @@ include("${ECL_ENGINE_DIR}/CMake/common.cmake")
 SetProjectKey(Audio)
 GenerateCoreApiFile(AUDIO_API)
 
-CreateSharedProject()
+GenerateProject()
 
 target_link_libraries(Audio
     PUBLIC

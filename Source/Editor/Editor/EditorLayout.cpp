@@ -8,6 +8,7 @@
 #include "Views/Types/SettingsView.h"
 #include "Views/Types/ConsoleView.h"
 #include "Views/Types/ProfilerView.h"
+#include "Views/Types/BuildView.h"
 
 #include <regex>
 #include "ImGui/imgui.h"
@@ -31,6 +32,7 @@ namespace Eclipse::Editor
 		registry.RegisterView<SettingsView>();
 		registry.RegisterView<ConsoleView>();
 		registry.RegisterView<ProfilerView>();
+		registry.RegisterView<BuildView>();
 	}
 
 

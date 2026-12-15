@@ -57,36 +57,46 @@ set_target_properties(${PLUGIN_NAME} PROPERTIES
 
 
 
-set(ENGINE_ROOT "$ENV{ECLIPSED_ENGINE_ROOT}")
+if(DEFINED ECL_ENGINE_DIR AND NOT BUILD_EDITOR)
+    set(ENGINE_ROOT "${ECL_ENGINE_DIR}")
+else()
+    set(ENGINE_ROOT "$ENV{ECLIPSED_ENGINE_ROOT}")
 
-if(NOT ENGINE_ROOT)
-    message(FATAL_ERROR "ECLIPSED_ENGINE_ROOT is not set")
+    if(NOT ENGINE_ROOT)
+        message(FATAL_ERROR "ECLIPSED_ENGINE_ROOT is not set")
+    endif()
 endif()
 
 target_precompile_headers(${PLUGIN_NAME} PRIVATE
     "$<$<COMPILE_LANGUAGE:CXX>:${ENGINE_ROOT}/Source/Modules/Core/Core/Eclipsed.pch.h>"
 )
 
-target_include_directories(${PLUGIN_NAME} PRIVATE
-    "${ENGINE_ROOT}/Source/EclipsedEngine"
-    "${ENGINE_ROOT}/Source/Modules/Reflection"
-    "${ENGINE_ROOT}/Source/Modules/Renderer"
-    "${ENGINE_ROOT}/Source/Modules/Core"
-    "${ENGINE_ROOT}/Source/Modules/ECS"
+if(DEFINED ECL_ENGINE_DIR AND NOT BUILD_EDITOR)
+    target_link_libraries(${PLUGIN_NAME} PUBLIC EclipsedEngine)
 
-    "${ENGINE_ROOT}/Source/Externals/cereal"
-    "${ENGINE_ROOT}/Source/Externals/rapidjson"
-)
+    target_compile_definitions(${PLUGIN_NAME} PRIVATE ECL_GAME)
+else()
+    target_include_directories(${PLUGIN_NAME} PRIVATE
+        "${ENGINE_ROOT}/Source/EclipsedEngine"
+        "${ENGINE_ROOT}/Source/Modules/Reflection"
+        "${ENGINE_ROOT}/Source/Modules/Renderer"
+        "${ENGINE_ROOT}/Source/Modules/Core"
+        "${ENGINE_ROOT}/Source/Modules/ECS"
 
-target_link_libraries(${PLUGIN_NAME} PRIVATE
-    "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.EclipsedEngine.lib"
-    "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.Reflection.lib"
-    "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.Renderer.lib"
-    "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.Core.lib"
-    "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.ECS.lib"
-)
+        "${ENGINE_ROOT}/Source/Externals/cereal"
+        "${ENGINE_ROOT}/Source/Externals/rapidjson"
+    )
 
-target_compile_definitions(${PLUGIN_NAME} PRIVATE EclipsedEngine_IMPORTS ECL_GAME)
+    target_link_libraries(${PLUGIN_NAME} PRIVATE
+        "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.EclipsedEngine.lib"
+        "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.Reflection.lib"
+        "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.Renderer.lib"
+        "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.Core.lib"
+        "${ENGINE_ROOT}/Bin/Libs/$<CONFIG>/Eclipsed.ECS.lib"
+    )
+
+    target_compile_definitions(${PLUGIN_NAME} PRIVATE EclipsedEngine_IMPORTS ECL_GAME)
+endif()
 
 
 target_include_directories(${PLUGIN_NAME} 
@@ -116,3 +126,5 @@ if(GEN_SOURCE)
         FILES ${GEN_SOURCE}
     )
 endif()
+
+set(GAME_NAME ${PLUGIN_NAME} PARENT_SCOPE)

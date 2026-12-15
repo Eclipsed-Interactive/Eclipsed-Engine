@@ -73,7 +73,7 @@ namespace Eclipse
 		bool IsPrefab = false;
 		std::string prefabAssetIDStr;
 
-#ifdef ECL_EDITOR
+#ifdef ECL_EDITOR 
 		// Small editor-only id encoded into the pixel-picking color (a GUID does not fit in RGB8).
 		unsigned GetPickID() const { return myPickID; }
 
