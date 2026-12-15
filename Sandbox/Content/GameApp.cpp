@@ -1,5 +1,3 @@
-#ifndef ECL_EDITOR
-
 #include "EclipsedEngine/Application/Application.h"
 
 namespace Eclipse
@@ -11,5 +9,3 @@ namespace Eclipse
 
 	Application* CreateApplication(int, char**) { return new GameApp; }
 }
-
-#endif

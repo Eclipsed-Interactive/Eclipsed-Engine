@@ -86,9 +86,6 @@ if(BUILD_EDITOR)
     add_subdirectory(${ECL_ENGINE_DIR}/Source/Editor)
 else()
     add_subdirectory("${GAME_PROJECT_DIR}" "${CMAKE_BINARY_DIR}/Game")
-
-    target_link_libraries(EclipsedEntry PRIVATE ${GAME_NAME})
-    target_link_options(EclipsedEntry PRIVATE "/WHOLEARCHIVE:$<TARGET_FILE:${GAME_NAME}>")
 endif()
 
 file(GLOB SUBDIRS LIST_DIRECTORIES true
@@ -133,7 +130,7 @@ if(BUILD_EDITOR)
 else()
     set_property(
         DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-        PROPERTY VS_STARTUP_PROJECT EclipsedEntry
+        PROPERTY VS_STARTUP_PROJECT ${GAME_NAME}
     )
 endif()
 

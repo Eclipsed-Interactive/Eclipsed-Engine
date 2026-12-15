@@ -212,7 +212,7 @@ namespace Eclipse
 				SavedTextureFromMaterial = GetMaterial().GetTexture();
 			}
 
-			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &SavedTextureFromMaterial, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene, GetZIndex());
+			//InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &SavedTextureFromMaterial, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene, GetZIndex());
 		}
 		else
 		{

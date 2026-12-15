@@ -75,7 +75,7 @@ namespace Eclipse::Serialization
 		}
 	}
 
-	inline const JsonSerializer& Serialization::GetJson(unsigned long long typeID)
+	const JsonSerializer& Serialization::GetJson(unsigned long long typeID)
 	{
 		if (!jsonRegistry.contains(typeID))
 			throw std::runtime_error("Serializer not registered.");

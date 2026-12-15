@@ -31,11 +31,15 @@ file(GLOB_RECURSE GEN_SOURCE
 
 message("TYPE: ${PLUGIN_LIBRARY_TYPE}")
 
-if("${PLUGIN_LIBRARY_TYPE}" STREQUAL "")
-    set(PLUGIN_LIBRARY_TYPE "SHARED")
-endif()
+if(DEFINED ECL_ENGINE_DIR AND NOT BUILD_EDITOR)
+    add_executable(${PLUGIN_NAME} WIN32)
+else()
+    if("${PLUGIN_LIBRARY_TYPE}" STREQUAL "")
+        set(PLUGIN_LIBRARY_TYPE "SHARED")
+    endif()
 
-add_library(${PLUGIN_NAME} ${PLUGIN_LIBRARY_TYPE})
+    add_library(${PLUGIN_NAME} ${PLUGIN_LIBRARY_TYPE})
+endif()
 
 set_target_properties(${PLUGIN_NAME} PROPERTIES
     MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>"
@@ -72,7 +76,23 @@ target_precompile_headers(${PLUGIN_NAME} PRIVATE
 )
 
 if(DEFINED ECL_ENGINE_DIR AND NOT BUILD_EDITOR)
-    target_link_libraries(${PLUGIN_NAME} PUBLIC EclipsedEngine)
+    target_link_libraries(${PLUGIN_NAME} PRIVATE
+        EclipsedEntry
+        EclipsedEngine
+        OpenGL_Renderer
+        Audio_FMOD
+    )
+
+    target_link_options(${PLUGIN_NAME} PRIVATE
+        "/WHOLEARCHIVE:$<TARGET_FILE:EclipsedEngine>"
+        "/WHOLEARCHIVE:$<TARGET_FILE:Renderer>"
+        "/WHOLEARCHIVE:$<TARGET_FILE:Physics>"
+        "/WHOLEARCHIVE:$<TARGET_FILE:AssetSystem>"
+    )
+
+    set_target_properties(${PLUGIN_NAME} PROPERTIES
+        VS_DEBUGGER_WORKING_DIRECTORY "${PLUGIN_OUTPUT_PATH}"
+    )
 
     target_compile_definitions(${PLUGIN_NAME} PRIVATE ECL_GAME)
 else()
