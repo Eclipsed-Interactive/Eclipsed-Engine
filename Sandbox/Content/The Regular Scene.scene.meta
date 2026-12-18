@@ -3,5 +3,7 @@
     "filename": "",
     "path": "game:///NewScene.scene",
     "type": 0,
-    "data": {}
+    "data": {
+        "storage": "external"
+    }
 }

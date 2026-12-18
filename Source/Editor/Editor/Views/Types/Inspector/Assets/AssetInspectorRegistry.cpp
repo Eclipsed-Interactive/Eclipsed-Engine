@@ -8,6 +8,7 @@
 #include "FontInspector.h"
 #include "PixelShaderInspector.h"
 #include "VertexShaderInspector.h"
+#include "SceneInspector.h"
 #include "PrefabInspector.h"
 #include "GenericFileInspector.h"
 
@@ -39,6 +40,7 @@ namespace Eclipse::Editor
 		Register<PixelShaderInspector>();
 		Register<PrefabInspector>();
 		Register<TextureInspector>();
+		Register<SceneInspector>();
 		Register<VertexShaderInspector>();
 	}
 
