@@ -31,13 +31,13 @@
                     "guid": "9b0028c47f36af12d072d1c7cfd74d53"
                 },
                 "mySprite": {
-                    "guid": "ca9ce572cd65e514bb875ca607a3723d"
+                    "guid": ""
                 },
                 "myMirror": {
                     "x": false,
                     "y": false
                 },
-                "zIndex": -10
+                "zIndex": 167
             }
         }
     ]

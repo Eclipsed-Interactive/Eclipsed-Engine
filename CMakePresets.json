@@ -1,0 +1,29 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 4, "minor": 0, "patch": 0 },
+
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Visual Studio 18 2026",
+      "architecture": { "value": "x64", "strategy": "set" },
+      "toolset": { "value": "host=x64", "strategy": "set" }
+    },
+    {
+      "name": "editor",
+      "displayName": "Editor",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/Temp/Binary",
+      "cacheVariables": {
+        "BUILD_EDITOR": { "type": "BOOL", "value": "ON" },
+        "USE_SANDBOX":  { "type": "BOOL", "value": "ON" },
+        "ECL_LIBRARY_TYPE":  { "type": "STRING", "value": "SHARED" }
+      }
+    }
+  ],
+
+  "buildPresets": [
+    { "name": "editor-debug", "configurePreset": "editor", "configuration": "Debug" }
+  ]
+}

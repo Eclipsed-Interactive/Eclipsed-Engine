@@ -1,23 +1,17 @@
 cmake_minimum_required(VERSION "4.0.0")
 
-set(ECL_ENGINE_DIR "${CMAKE_CURRENT_SOURCE_DIR}" CACHE INTERNAL "Eclipsed engine root")
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/CMake)
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/CMake/generate)
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/CMake/new)
 
-set(GAME_PROJECT_DIR "${ECL_ENGINE_DIR}/Sandbox" CACHE STRING "Root of the game project (Content/, Generated/, Settings/)")
+include(config)
+include(target)
+
+
+
 get_filename_component(GAME_NAME "${GAME_PROJECT_DIR}" NAME)
 
-# Enable optimisation in debug
-#cmake_policy(SET CMP0184 NEW)
-#set(CMAKE_MSVC_RUNTIME_CHECKS "")
-#set(CMAKE_CXX_FLAGS_DEBUG "-O2")
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_SCAN_FOR_MODULES OFF) # Not using C++20 modules; skip the dependency scan step
-
-set(CMAKE_PCH_INSTANTIATE_TEMPLATES ON)
-# set(CMAKE_UNITY_BUILD ON)
-
-option(BUILD_EDITOR "If enabled, then builds the editor." ON)
-option(USE_SANDBOX "If enabled, then builds the editor." ON)
 
 add_compile_definitions(
     WIN32_LEAN_AND_MEAN
@@ -31,8 +25,6 @@ else()
 endif()
 
 project(${PROJ_NAME} LANGUAGES ${PROJ_LANGUAGES})
-
-set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
 
 option(ENABLE_NETWORKING "Includes the network engine in game build." ON)
 if(${ENABLE_NETWORKING})

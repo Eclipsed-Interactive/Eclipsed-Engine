@@ -1,10 +1,7 @@
-include("${ECL_ENGINE_DIR}/CMake/common.cmake")
+create_static_library()
 
-SetProjectKey(EclipsedEntry)
+include_core_pch()
 
-CreateStaticProject()
-
-target_link_libraries(EclipsedEntry PUBLIC
-    Core
-    EclipsedEngine
+link(
+    PUBLIC Core EclipsedEngine
 )

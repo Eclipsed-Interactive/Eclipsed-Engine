@@ -1,12 +1,13 @@
-include("${ECL_ENGINE_DIR}/CMake/common.cmake")
+create_executable(WIN32)
 
-SetProjectKey(Editor)
+include_core_pch()
 
-GenerateExecutable(WIN32)
+link(
+    PRIVATE
+        Core
 
-target_link_libraries(Editor PRIVATE 
-    EclipsedEngine
-    ImGui
-    Reflection
-    EclipsedEntry
+        EclipsedEngine
+        ImGui
+        Reflection    
+        EclipsedEntry
 )
