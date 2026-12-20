@@ -18,6 +18,7 @@
 #include "OpenGL_Computer.h"
 #include "OpenGL_GraphicsDevice.h"
 #include "OpenGL_InstancedRenderer.h"
+#include "OpenGL_FontLoader.h"
 
 namespace Eclipse::Graphics::OpenGL
 {
@@ -65,6 +66,8 @@ namespace Eclipse::Graphics::OpenGL
 		debugDrawer->Init();
 
 		computer = new OpenGL_Computer;
+
+		fontLoader = new OpenGL_FontLoader;
 
 		glEnable(GL_BLEND);
 		device->SetBlendMode(Graphics::BlendMode::Alpha);

@@ -1,0 +1,50 @@
+{
+    "id": "20d74f653425bab7314b6363184bdbd9",
+    "name": "New Text",
+    "static": false,
+    "version": 0,
+    "parent": "b42b3c57dec28859eec781e2b89de10d",
+    "components": [
+        {
+            "component_type_str": "RectTransform",
+            "fields": {
+                "Position": {
+                    "x": -662.0,
+                    "y": 300.0
+                },
+                "ScaleWithCanvasY": false,
+                "WidthHeightPX": {
+                    "x": 100.0,
+                    "y": 100.0
+                },
+                "AlignLeft": false,
+                "ScaleWithCanvasX": false,
+                "AlignTop": false,
+                "AlignRight": false,
+                "AlignBottom": false
+            }
+        },
+        {
+            "component_type_str": "TextRenderer",
+            "fields": {
+                "TextFont": {
+                    "guid": "d1790f920b1c3d8d641b273cc59bd06b"
+                },
+                "CharacterSpacing": 1.0,
+                "FontSize": 18.0,
+                "TextColor": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                },
+                "TextRect": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "SpaceSpacing": 1.0,
+                "EnterSpacing": 1.0
+            }
+        }
+    ]
+}

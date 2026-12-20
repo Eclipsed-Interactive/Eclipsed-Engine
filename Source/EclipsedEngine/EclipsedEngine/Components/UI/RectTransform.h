@@ -35,10 +35,10 @@ namespace Eclipse
         //void RectTransform::AddParentScale(GameObject* aParent, Math::Vector2f& aPosition) const;
 
     public:
-        [[SerializeField]]
+        [[SerializeField, Step(1.f)]]
         Math::Vector2f Position = Math::Vector2f(0, 0);
 
-        [[SerializeField]]
+        [[SerializeField, Step(1.f)]]
         Math::Vector2f WidthHeightPX = Math::Vector2f(100, 100);
 
         

@@ -8,6 +8,7 @@
 #include "IComputer.h"
 #include "IDebugDrawer.h"
 #include "IInstancedRenderer.h"
+#include "IFontLoader.h"
 #include "Renderer/RenderCommands/CommandList.h"
 
 #include "Renderer.Core.hpp"
@@ -48,6 +49,7 @@ namespace Eclipse::Graphics
 		IDebugDrawer* GetDebugDrawer();
 		IInstancedRenderer* GetInstancedRendering();
 		CommandListManager* GetCommandListManager();
+		IFontLoader* GetFontLoader();
 
 	protected:
 		IGraphicsBuffer* graphicsBuffer;
@@ -58,5 +60,6 @@ namespace Eclipse::Graphics
 		IDebugDrawer* debugDrawer;
 		IInstancedRenderer* InstancedRendering;
 		CommandListManager myCommandListManager;
+		IFontLoader* fontLoader;
 	};
 }

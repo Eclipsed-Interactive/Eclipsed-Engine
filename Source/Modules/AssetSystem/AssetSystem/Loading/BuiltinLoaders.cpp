@@ -6,6 +6,7 @@
 #include "Types/MaterialLoader.h"
 #include "Types/SceneLoader.h"
 #include "Types/AudioLoader.h"
+#include "Types/FontLoader.h"
 
 namespace Eclipse::AssetSystem
 {
@@ -16,5 +17,6 @@ namespace Eclipse::AssetSystem
 		AssetLoaderRegistry::Register<MaterialLoader>();
 		AssetLoaderRegistry::Register<SceneLoader>();
 		AssetLoaderRegistry::Register<AudioLoader>();
+		AssetLoaderRegistry::Register<FontLoader>();
 	}
 }

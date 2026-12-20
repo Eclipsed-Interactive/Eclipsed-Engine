@@ -1,10 +1,6 @@
 #version 460 core
 
-struct Material
-{
-   sampler2D albedo;
-};
-uniform Material material;
+layout(binding=0) uniform sampler2D albedo;
 
 layout(std140, binding = 5) uniform MaterialBuffer
 {
@@ -13,14 +9,14 @@ layout(std140, binding = 5) uniform MaterialBuffer
 };
 
 // Ins
-in vec2 outTexCoord;
+layout(location = 0) in vec2 outTexCoord;
 
 // Outs
-out vec4 frag_colour;
+layout(location = 0) out vec4 frag_colour;
 
 void main()
 {
-   vec4 textureAlbedo = texture(material.albedo, outTexCoord);
+   vec4 textureAlbedo = texture(albedo, outTexCoord);
 
    frag_colour = vec4(textureAlbedo.r, textureAlbedo.r, textureAlbedo.r, textureAlbedo.r) * color;
 }

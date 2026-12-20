@@ -42,5 +42,10 @@ namespace Eclipse::Graphics
 		return &myCommandListManager;
 	}
 
+	IFontLoader* IRenderer::GetFontLoader()
+	{
+		return fontLoader;
+	}
+
 	
 }

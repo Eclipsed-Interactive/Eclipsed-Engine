@@ -18,7 +18,7 @@ namespace Eclipse
 		Graphics::IGraphicsBuffer* buffer = Graphics::RendererManager::GetRenderer().GetGraphicsBuffer();
 
 		CameraBuffer* cameraBuffer = nullptr;
-		buffer->GetBuffer(Graphics::GraphicsBufferEnum::g_CanvasBuffer, cameraBuffer);
+		buffer->GetBuffer(Graphics::GraphicsBufferEnum::g_CameraBuffer, cameraBuffer);
 
 
 #ifdef ECL_EDITOR

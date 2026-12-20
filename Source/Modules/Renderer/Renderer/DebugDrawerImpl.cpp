@@ -1,6 +1,5 @@
 #include "IDebugDrawer.h"
 
-#include "IDebugDrawer.h"
 
 void Eclipse::DebugDrawer::DrawLine(Math::Vector2f aStart, Math::Vector2f aEnd, const Math::Color& aColor)
 {

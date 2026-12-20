@@ -1,0 +1,32 @@
+{
+    "id": "b42b3c57dec28859eec781e2b89de10d",
+    "name": "Canvas",
+    "static": false,
+    "version": 0,
+    "components": [
+        {
+            "component_type_str": "Transform2D",
+            "fields": {
+                "position": {
+                    "x": 3.739000082015991,
+                    "y": 2.1710000038146973
+                },
+                "rotation": 0.0,
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                }
+            }
+        },
+        {
+            "component_type_str": "Canvas",
+            "fields": {
+                "ReferenceResolution": {
+                    "x": 1920.0,
+                    "y": 1080.0
+                },
+                "WorldSpace": false
+            }
+        }
+    ]
+}

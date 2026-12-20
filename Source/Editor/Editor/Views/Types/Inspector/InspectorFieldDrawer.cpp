@@ -31,6 +31,7 @@
 #include <AssetSystem/Assets/Types/AudioClip.h>
 #include <AssetSystem/Assets/Types/Material.h>
 #include <AssetSystem/Assets/Types/Texture.h>
+#include <AssetSystem/Assets/Types/Font.h>
 #include <AssetSystem/Assets.h>
 
 namespace Eclipse::Editor
@@ -337,6 +338,11 @@ namespace Eclipse::Editor
 
 		Register<Material>([](void* v, const Reflection::AttributeContainer& attrs) {
 			return DrawAssetField(reinterpret_cast<Material*>(v), DragAndDrop::dnd_id[Utilities::FileInfo::FileType_Material]);
+			}
+		);
+
+		Register<Font>([](void* v, const Reflection::AttributeContainer& attrs) {
+			return DrawAssetField(reinterpret_cast<Font*>(v), DragAndDrop::dnd_id[Utilities::FileInfo::FileType_Font]);
 			}
 		);
 	}

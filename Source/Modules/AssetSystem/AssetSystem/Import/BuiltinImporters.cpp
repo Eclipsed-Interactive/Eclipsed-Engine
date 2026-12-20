@@ -6,6 +6,7 @@
 #include "Types/MaterialImporter.h"
 #include "Types/SceneImporter.h"
 #include "Types/AudioImporter.h"
+#include "Types/FontImporter.h"
 
 namespace Eclipse::AssetSystem
 {
@@ -29,6 +30,10 @@ namespace Eclipse::AssetSystem
 
 		ImporterRegistry::Register<AudioImporter>(AssetType::Audio,
 			{ ".wav", ".mp3" }
+		);
+
+		ImporterRegistry::Register<FontImporter>(AssetType::Font,
+			{ ".ttf", ".otf" }
 		);
 	}
 }

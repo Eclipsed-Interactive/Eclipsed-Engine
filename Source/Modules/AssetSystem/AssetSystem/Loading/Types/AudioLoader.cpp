@@ -14,11 +14,10 @@ namespace Eclipse::AssetSystem
 	{
 		if (!data) return;
 
-		AudioData* tex = static_cast<AudioData*>(data);
-		delete tex;
+		AudioData* audio = static_cast<AudioData*>(data);
+		delete audio;
 
-		tex = nullptr;
-
+		audio = nullptr;
 	}
 
 	bool AudioLoader::Load(ArtifactReader& aReader, AssetData* aData) const

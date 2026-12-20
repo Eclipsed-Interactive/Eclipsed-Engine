@@ -29,7 +29,7 @@ namespace Eclipse
 	}
 
 	void SpriteRenderer2D::OnChangeColor()
-	{
+	{ 
 		myMaterialBuffer.color = myMaterial.Color() * myColor;
 	}
 

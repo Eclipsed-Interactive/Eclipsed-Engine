@@ -3,6 +3,9 @@
 #include "EclipsedEngine/Components/Component.h"
 
 #include "Core/EventSystem/EventSystem.h"
+
+#include "Core/Math/Vector/Vector2.h"
+
 #include "EclipsedEngine.Core.hpp"
 
 namespace Eclipse

@@ -5,6 +5,8 @@
 #include "Core/GraphicsBuffers/CanvasBuffer.h"
 #include <vector>
 
+#include "EclipsedEngine.Core.hpp"
+
 namespace Eclipse
 {
 	class ECL_API Canvas : public Component

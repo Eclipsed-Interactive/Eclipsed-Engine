@@ -9,12 +9,12 @@
 #include "Core/Math/Vector/Vector2.h"
 #include "Core/Math/Color.h"
 
-#include "EclipsedEngine.Core.hpp"
 #include "Core/GraphicsBuffers/SpriteBuffer.h"
 #include "Core/GraphicsBuffers/TransformBuffer.h"
-#include "Core/GraphicsBuffers/MaterialBuffer.h"
 #include <AssetSystem/Assets/Types/Material.h>
 #include <AssetSystem/Assets/Types/Texture.h>
+
+#include "EclipsedEngine.Core.hpp"
 
 namespace Eclipse
 {
@@ -83,7 +83,7 @@ namespace Eclipse
         bool hasMaterial = false;
 
         SpriteBuffer mySpriteBuffer;
-        MaterialBuffer myMaterialBuffer;
+        
                 
 
         Math::Vector2f Bounds;

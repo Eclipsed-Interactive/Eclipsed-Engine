@@ -3,7 +3,7 @@
 #include "Core/Math/Vector/Vector2.h"
 #include <vector>
 
-namespace Eclipse::Assets
+namespace Eclipse
 {
     struct Character
     {
@@ -15,14 +15,17 @@ namespace Eclipse::Assets
     
     struct InternalFont
     {
-        friend class OpenGL_FontAssetType;
+        void ResizeFontTextureSize(int NewFontTextureSize)
+        {
+            myCharTexture.resize(NewFontTextureSize);
+        }
 
         bool CharacterExists(char aChar)
         {
             return aChar < myCharTexture.size();
         }
 
-        const Character& GetCharTexture(char aChar)
+        Character& GetCharTexture(char aChar)
         {
             return myCharTexture[aChar];
         }
@@ -30,6 +33,11 @@ namespace Eclipse::Assets
         float GetBiggestCharacterHeight()
         {
             return maxCharacterHeight;
+        }
+
+        void SetBiggestCharacterHeight(float aBiggestCharacter)
+        {
+            maxCharacterHeight = aBiggestCharacter;
         }
 
     private:
