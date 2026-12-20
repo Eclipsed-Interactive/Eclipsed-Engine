@@ -52,7 +52,9 @@ namespace Eclipse
         [[SerializeField]]
         Font TextFont;
         
-        std::string Text = "Flappy Wuyang";
+        //[[SerializeField]]
+        std::string Text = "Flappy Wuyang\nTesting Enter\nSpacing";
+
         [[SerializeField]]
         Math::Color TextColor = Math::Color(1, 1, 1, 1);
 

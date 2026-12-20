@@ -215,7 +215,7 @@ namespace Eclipse
 
 			if (character == '\n')
 			{
-				textOffset.y -= TextTransformBuffer.Scale.y * 200.f * EnterSpacing * 2.f * FontSize;
+				textOffset.y -= TextTransformBuffer.Scale.y * 1200.f * EnterSpacing * FontSize;
 				textOffset.x = startOffset.x;
 				LastCharacterAdvance = 0.f;
 
@@ -225,6 +225,7 @@ namespace Eclipse
 			}
 			else if (character == ' ')
 			{
+				// This is awfully high but does make it look right so if find a more reaonable nuymber then use that
 				textOffset.x += 5000.f * SpaceSpacing * TextTransformBuffer.Scale.x;
 
 				continue;

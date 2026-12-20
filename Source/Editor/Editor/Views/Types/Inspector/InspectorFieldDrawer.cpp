@@ -316,7 +316,7 @@ namespace Eclipse::Editor
 		);
 
 		Register<std::string>([](void* v, const Reflection::AttributeContainer& attrs) {
-			return ImGui::InputText("##value", reinterpret_cast<std::string*>(v));
+			return ImGui::InputTextMultiline("##value", reinterpret_cast<std::string*>(v));
 			}
 		);
 
