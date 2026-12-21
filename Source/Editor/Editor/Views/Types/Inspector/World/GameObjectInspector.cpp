@@ -194,6 +194,8 @@ namespace Eclipse::Editor
 				if (type.flag != Reflection::ReflectionFlags::Component)
 					continue;
 
+				if (!filter.PassFilter(type.name.c_str())) continue;
+
 				if (ImGui::Button(type.name.c_str(), ImVec2(-FLT_MIN, 0)))
 				{
 					ComponentManager::AddComponent(gobjId, type.createAtAddress, type.size);
