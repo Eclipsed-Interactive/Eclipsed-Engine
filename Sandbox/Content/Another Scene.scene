@@ -11,20 +11,6 @@
         }
     ],
     "components": {
-        "Transform2D": [
-            {
-                "owner": "49269a18b2c34cb2e262b7cca5d0a525",
-                "position": {
-                    "x": 0.0,
-                    "y": 0.0
-                },
-                "rotation": 0.0,
-                "scale": {
-                    "x": 20.0,
-                    "y": 20.0
-                }
-            }
-        ],
         "SpriteRenderer2D": [
             {
                 "owner": "49269a18b2c34cb2e262b7cca5d0a525",
@@ -41,6 +27,25 @@
                     "y": false
                 },
                 "zIndex": 0
+            }
+        ],
+        "Test": [
+            {
+                "owner": "49269a18b2c34cb2e262b7cca5d0a525"
+            }
+        ],
+        "Transform2D": [
+            {
+                "owner": "49269a18b2c34cb2e262b7cca5d0a525",
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "rotation": 0.0,
+                "scale": {
+                    "x": 20.0,
+                    "y": 20.0
+                }
             }
         ]
     }

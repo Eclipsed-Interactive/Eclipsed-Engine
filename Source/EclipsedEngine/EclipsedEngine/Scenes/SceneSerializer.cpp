@@ -15,6 +15,7 @@
 
 #include <fstream>
 #include <vector>
+#include <map>
 #include <AssetSystem/Assets.h>
 #include "SceneStorageType.hpp"
 
@@ -62,16 +63,26 @@ namespace
 			aWriter.Key("components");
 			aWriter.StartObject();
 
-			MemoryPoolAllocator<> alloc;
-			for (const auto& comps : Eclipse::ComponentManager::GetAllComponents())
-			{
-				if (comps.vector.empty()) continue;
-				const Eclipse::Component* tempComp = comps.vector[0];
+			 // Group all components before writing.
 
-				aWriter.Key(tempComp->GetComponentName());
+			std::map<std::string, std::vector<const Eclipse::Component*>> compsByType;
+			for (const auto& [priority, list] : Eclipse::ComponentManager::GetAllComponents())
+			{
+				for (const Eclipse::Component* comp : list)
+				{
+					compsByType[comp->GetComponentName()].push_back(comp);
+				}
+			}
+
+			MemoryPoolAllocator<> alloc;
+			for (const auto& [type, list] : compsByType)
+			{
+				if (list.empty()) continue;
+
+				aWriter.Key(type.c_str());
 				aWriter.StartArray();
 
-				for (const Eclipse::Component* comp : comps.vector)
+				for (const Eclipse::Component* comp : list)
 				{
 					const Eclipse::Reflection::TypeEntry* type = Eclipse::Reflection::ReflectionRegistry::TryGetType(comp->GetComponentName());
 					if (!type) continue;
