@@ -64,13 +64,18 @@ namespace
 			aWriter.StartObject();
 
 			 // Group all components before writing.
-
-			std::map<std::string, std::vector<const Eclipse::Component*>> compsByType;
+			std::vector<std::pair<std::string, std::vector<const Eclipse::Component*>>> compsByType;
+			compsByType.push_back({ "Transform2D",{} });
 			for (const auto& [priority, list] : Eclipse::ComponentManager::GetAllComponents())
 			{
 				for (const Eclipse::Component* comp : list)
 				{
-					compsByType[comp->GetComponentName()].push_back(comp);
+					const char* name = comp->GetComponentName();
+
+					auto it = std::find_if(compsByType.begin(), compsByType.end(), [&](const auto& entry) {return entry.first == name; });
+					if (it == compsByType.end()) it = compsByType.insert(compsByType.end(), { name,{} });
+
+					it->second.push_back(comp);
 				}
 			}
 
@@ -177,6 +182,7 @@ namespace
 
 		aWriter.Key("name"); aWriter.String(path.stem().string().c_str());
 		aWriter.Key("id"); aWriter.String(aGuid.ToString().c_str(), 32);
+		aWriter.Key("storage"); aWriter.String(storage == Eclipse::SceneStorageType::Embedded ? "embedded" : "external");
 
 		switch (storage)
 		{
@@ -239,6 +245,30 @@ namespace Eclipse
 		}
 
 		if (aScene.IsEmbedded())
+		{
+			LoadEmbedded(doc);
+		}
+		else
+		{
+			LoadExternal(doc);
+		}
+	}
+
+	void SceneSerializer::Load(std::string_view aJson)
+	{
+		rapidjson::Document doc;
+
+		doc.Parse(aJson.data(), aJson.size());
+		if (doc.HasParseError() || !doc.IsObject())
+		{
+			// Log why scene failed to open.
+			return;
+		}
+
+		bool isEmbedded = false;
+		if (doc.HasMember("storage") && doc["storage"].IsString()) isEmbedded = (std::string(doc["storage"].GetString()) == "embedded" ? true : false);
+
+		if (isEmbedded)
 		{
 			LoadEmbedded(doc);
 		}

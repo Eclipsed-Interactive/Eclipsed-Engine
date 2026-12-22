@@ -34,6 +34,7 @@ namespace Eclipse
 		static std::string SerializeEmbedded(GUID aGuid, bool isPretty = false);
 
 		static void Load(Scene aScene);
+		static void Load(std::string_view aJson);
 
 	private:
 		static void LoadExternal(const rapidjson::Document& aDoc);

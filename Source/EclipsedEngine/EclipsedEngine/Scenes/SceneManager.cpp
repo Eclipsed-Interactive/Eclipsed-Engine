@@ -28,8 +28,7 @@ namespace Eclipse
 {
 	std::string SceneManager::CaptureSnapshot()
 	{
-		//return SceneSerializer::SaveScene();
-		return "";
+		return SceneSerializer::SerializeEmbedded(ActiveScene.GetGUID());
 	}
 
 	void SceneManager::RestoreSnapshot(const std::string& snapshot)
@@ -38,7 +37,7 @@ namespace Eclipse
 
 		PhysicsEngine::InitWorld();
 
-		//SceneSerializer::LoadSnapshot(snapshot);
+		SceneSerializer::Load(snapshot);
 	}
 
 	void SceneManager::UnloadActive()
