@@ -1,25 +1,9 @@
-include("${ECL_ENGINE_DIR}/CMake/common.cmake")
+create_library()
+include_core_pch()
 
-SetProjectKey(EclipsedEngine)
-GenerateCoreApiFile(ECL_API)
+add_source_dir("${ECL_ENGINE_DIR}/Source/Generated")
 
-CreateSharedProject()
-
-set(EXTRA_SOURCE_DIR "${ECL_ENGINE_DIR}/Source/Generated")
-
-file(GLOB_RECURSE EXTRA_SOURCES CONFIGURE_DEPENDS
-    "${EXTRA_SOURCE_DIR}/*.cpp"
-    "${EXTRA_SOURCE_DIR}/*.h"
-    "${EXTRA_SOURCE_DIR}/*.hpp"
-)
-
-target_sources(EclipsedEngine PRIVATE ${EXTRA_SOURCES})
-
-target_include_directories(EclipsedEngine PRIVATE
-    "${EXTRA_SOURCE_DIR}"
-)
-
-target_link_libraries(EclipsedEngine
+link(
     PUBLIC
         Core
         Input
@@ -27,11 +11,11 @@ target_link_libraries(EclipsedEngine
         ECS
         Renderer
         Physics
-        Networking
         Reflection
         Serialization
         AssetSystem
 
-    PRIVATE
-        ImGui
+    PRIVATE ImGui
 )
+
+link_if_enabled(ENABLE_NETWORKING PUBLIC Networking)

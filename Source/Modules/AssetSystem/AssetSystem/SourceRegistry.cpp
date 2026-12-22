@@ -35,6 +35,18 @@ namespace Eclipse::AssetSystem
 		Refresh(sources.back());
 	}
 
+	AssetMeta* SourceRegistry::TryGetMeta(GUID aGuid)
+	{
+		for (const auto& mount : sources)
+		{
+			auto it = mount.metas.find(aGuid);
+			if (it != mount.metas.end())
+				return it->second;
+		}
+
+		return nullptr;
+	}
+
 	SourceMount* SourceRegistry::TryGetMount(const char* aScheme)
 	{
 		for (SourceMount& mount : sources)

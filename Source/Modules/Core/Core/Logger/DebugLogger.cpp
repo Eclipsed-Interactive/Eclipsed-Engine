@@ -1,4 +1,4 @@
-#ifdef ECL_EDITOR
+#ifndef CHANGE_THIS_TO_A_SHIPPING_DEFINE
 #include "pch.h"
 
 #include "Core/Logger/DebugLogger.h"

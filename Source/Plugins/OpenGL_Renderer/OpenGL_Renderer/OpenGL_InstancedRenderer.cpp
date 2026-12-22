@@ -59,8 +59,10 @@ namespace Eclipse::Graphics::OpenGL
 		RenderEntry->Sprite = aSprite;
 		RenderEntry->ZLayer = aZLayer;
 
+#ifdef ECL_EDITOR
 		memcpy(&object.InstanceTransform, aTransformBuffer, sizeof(Math::Vector2f) * 2 + sizeof(float));
 		object.InstanceTransform.PixelPickColor = PixelPickColor;
+#endif
 	}
 
 	void OpenGL_InstancedRenderer::ExecuteStaticRenderingBegin()

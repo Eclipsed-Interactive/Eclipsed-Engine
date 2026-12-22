@@ -22,11 +22,14 @@ namespace Eclipse::AssetSystem
 	{
 		SceneData* scene = static_cast<SceneData*>(aData);
 
+		if (!aReader.Read(&scene->isEmbedded, sizeof(bool))) return false;
+
 		Size size = 0;
 		if (!aReader.Read(&size, sizeof(Size))) return false;
 
 		scene->json.resize(size);
 		if (!aReader.Read(scene->json.data(), size)) return false;
+
 
 		return true;
 	}

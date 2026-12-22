@@ -7,8 +7,12 @@
 #include <vector>
 #include "rapidjson/document.h"
 
+#include "SceneStorageType.hpp"
+
 namespace Eclipse
 {
+	class GameObject;
+
 	struct SerializedObject
 	{
 		GUID guid;
@@ -21,38 +25,19 @@ namespace Eclipse
 		std::vector<SerializedObject> objects;
 	};
 
-	class GameObject;
+	using OnObjectFn = std::function<void(std::string_view, const GameObject*)>;
+
 	class SceneSerializer
 	{
 	public:
-		static SerializedScene Serialize(GUID guid, bool pretty = false);
+		static std::string SerializeExternal(GUID aGuid, OnObjectFn onObject, bool isPretty = false);
+		static std::string SerializeEmbedded(GUID aGuid, bool isPretty = false);
 
-		static std::string SerializeObject(const GameObject* anObj, bool aIsPretty = false);
-
-		static std::string SaveScene(bool pretty = false);
-		static void LoadScene(Scene scene);
-		static void LoadScene(const std::string& scene);
-		static void LoadSnapshot(const std::string& snapshot);
-
-
-
-
-
+		static void Load(Scene aScene);
+		static void Load(std::string_view aJson);
 
 	private:
-		static void SaveSceneToJson(GUID guid, bool pretty = false);
-
-		static void CollectGameObjects(rapidjson::Value& outComponents, rapidjson::Document::AllocatorType& anAlloc);
-		static void CollectComponents(const GameObject* anObj, rapidjson::Value& outComponents, rapidjson::Document::AllocatorType& anAlloc);
-
-	private:
-		static void LoadSceneFromJson(std::string_view aJsonBlob);
-
-		static void CollectEmbeddedObjects(const rapidjson::Value& aVal, std::vector<const rapidjson::Value*>& aOutObjects);
-		static void ReadExternalStorage(const rapidjson::Value& aVal, const std::filesystem::path& anExternalPath, std::vector<rapidjson::Document>& aOutDocs, std::vector<const rapidjson::Value*>& aOutObjects);
-
-		static void BuildObjects(const std::vector<const rapidjson::Value*>& someObjects);
-		static void CreateGameObjects(const std::vector<const rapidjson::Value*>& someObjects);
-		static void LinkParentsAndComponents(const std::vector<const rapidjson::Value*>& someObjects);
+		static void LoadExternal(const rapidjson::Document& aDoc);
+		static void LoadEmbedded(const rapidjson::Document& aDoc);
 	};
 }

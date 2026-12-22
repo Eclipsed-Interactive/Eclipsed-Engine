@@ -18,6 +18,7 @@ namespace Eclipse::AssetSystem
 	public:
 		static void Mount(const char* aScheme, const std::filesystem::path& aSourceLocation, const std::filesystem::path& aArtifactLocation);
 
+		static AssetMeta* TryGetMeta(GUID aGuid);
 		static SourceMount* TryGetMount(const char* aScheme);
 		static bool TryGetGuid(const std::filesystem::path& aFullPath, GUID& outGuid);
 

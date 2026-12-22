@@ -193,6 +193,18 @@ function(SetModuleOutputPaths)
 endfunction()
 
 
+function(GenerateProject)
+    if(BUILD_EDITOR)
+        CreateProject(SHARED)
+    else()
+        CreateProject(STATIC)
+    endif()
+
+    set(TARGET_NAME ${TARGET_NAME} PARENT_SCOPE)
+    set(ROOT ${ROOT} PARENT_SCOPE)
+    set(SOURCE_ROOT ${SOURCE_ROOT} PARENT_SCOPE)
+endfunction()
+
 
 
 function(CreateSharedProject)

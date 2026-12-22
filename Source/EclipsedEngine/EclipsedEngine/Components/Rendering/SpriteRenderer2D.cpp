@@ -212,7 +212,7 @@ namespace Eclipse
 				SavedTextureFromMaterial = GetMaterial().GetTexture();
 			}
 
-			InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &SavedTextureFromMaterial, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene, GetZIndex());
+			//InstancedRenderer->AddRenderObject(&gameObject->transform->myTransformBuffer, &mySpriteBuffer, &myMaterialBuffer, &SavedTextureFromMaterial, gameObject->GetPickID(), &IsInFrustumGame, &IsInFrustumScene, GetZIndex());
 		}
 		else
 		{
@@ -260,7 +260,10 @@ namespace Eclipse
 		if (mySprite.IsReady())
 			mySprite.Bind();
 #else
-		graphicsDevice->BindMaterial(material);
+		//graphicsDevice->BindMaterial(material);
+		myMaterial.Bind();
+		if (mySprite.IsReady())
+			mySprite.Bind();
 #endif
 
 		//Math::Vector2f scaleMultiplier;

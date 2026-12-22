@@ -2,7 +2,7 @@ include("${ECL_ENGINE_DIR}/CMake/common.cmake")
 
 SetProjectKey(OpenGL_Renderer)
 
-CreateSharedProject()
+GenerateProject()
 
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/OpenGL")
 

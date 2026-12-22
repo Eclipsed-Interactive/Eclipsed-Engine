@@ -3,7 +3,7 @@ include("${ECL_ENGINE_DIR}/CMake/common.cmake")
 SetProjectKey(AssetSystem)
 GenerateCoreApiFile(ASSETSYSTEM_API)
 
-CreateSharedProject()
+GenerateProject()
 
 target_link_libraries(AssetSystem PUBLIC 
     Core 

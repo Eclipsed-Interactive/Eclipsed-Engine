@@ -22,6 +22,8 @@
 
 #include "FontAwesome/7/IconsFontAwesome7.h"
 
+#include <AssetSystem/Assets.h>
+
 #include "Editor/SelectionContext.h"
 #include <fstream>
 
@@ -432,7 +434,11 @@ namespace Eclipse::Editor
 			return;
 		}
 
-		ImGui::Text("This should be the scenes name.");
+		Scene scene = SceneManager::GetActive();
+		std::filesystem::path path;
+		Assets::TryGetFull(scene.GetGUID(), path);
+
+		ImGui::Text(path.stem().string().c_str());
 
 		if (SceneManager::IsDirty())
 		{

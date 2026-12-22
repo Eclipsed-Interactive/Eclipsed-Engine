@@ -27,6 +27,8 @@ namespace Eclipse
 		static std::string CaptureSnapshot();
 		static void RestoreSnapshot(const std::string& snapshot);
 
+		static void SaveExternal();
+
 	public:
 		enum SceneType
 		{

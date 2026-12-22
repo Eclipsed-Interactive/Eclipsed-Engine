@@ -107,8 +107,6 @@ namespace Eclipse
 
 		renderer = &Graphics::RendererManager::LoadRenderer(Graphics::RendererAPI::OpenGL);
 
-
-
 		auto audioPath = PathManager::GetEngineRoot() / "Plugins" / "Eclipsed.Audio_FMOD.dll";
 		Audio::AudioError error = Audio::AudioManager::LoadBackend(audioPath);
 		if (error == Audio::AudioError::Succeded)

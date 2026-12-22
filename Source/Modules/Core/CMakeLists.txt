@@ -3,7 +3,7 @@ include("${ECL_ENGINE_DIR}/CMake/common.cmake")
 SetProjectKey(Core)
 GenerateCoreApiFile(CORE_API)
 
-CreateSharedProject()
+GenerateProject()
 
 target_link_libraries(Core
     PUBLIC

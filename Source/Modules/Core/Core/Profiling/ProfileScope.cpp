@@ -7,6 +7,7 @@ namespace Eclipse::Profiler
 	Scope::Scope(const char* aFunctionName, int aLine)
 		: myTree(ProfilerManager::Active())
 	{
+		if (!myTree) return;
 		myStartTime = std::chrono::steady_clock::now();
 		ProfilerManager::Active()->Push(aFunctionName, aLine);
 	}

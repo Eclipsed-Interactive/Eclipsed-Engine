@@ -23,12 +23,14 @@ echo.
 echo ==== Begun: Generating project ====
 echo.
 
-cmake -G "Visual Studio 18 2026" ^
-    -T host=x64 ^
-    -S . ^
-    -B Temp/Binary ^
-    -DBUILD_EDITOR=ON ^
-    -D USE_SANDBOX=ON
+@REM cmake -G "Visual Studio 18 2026" ^
+@REM     -T host=x64 ^
+@REM     -S . ^
+@REM     -B Temp/Binary ^
+@REM     -DBUILD_EDITOR=ON ^
+@REM     -D USE_SANDBOX=ON
+
+cmake --preset editor
 
 
 echo.

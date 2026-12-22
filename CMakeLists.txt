@@ -1,20 +1,17 @@
 cmake_minimum_required(VERSION "4.0.0")
 
-set(ECL_ENGINE_DIR "${CMAKE_CURRENT_SOURCE_DIR}" CACHE INTERNAL "Eclipsed engine root")
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/CMake)
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/CMake/generate)
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/CMake/new)
 
-# Enable optimisation in debug
-#cmake_policy(SET CMP0184 NEW)
-#set(CMAKE_MSVC_RUNTIME_CHECKS "")
-#set(CMAKE_CXX_FLAGS_DEBUG "-O2")
+include(config)
+include(target)
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_SCAN_FOR_MODULES OFF) # Not using C++20 modules; skip the dependency scan step
 
-set(CMAKE_PCH_INSTANTIATE_TEMPLATES ON)
-# set(CMAKE_UNITY_BUILD ON)
 
-option(BUILD_EDITOR "If enabled, then builds the editor." ON)
-option(USE_SANDBOX "If enabled, then builds the editor." ON)
+get_filename_component(GAME_NAME "${GAME_PROJECT_DIR}" NAME)
+
+
 
 add_compile_definitions(
     WIN32_LEAN_AND_MEAN
@@ -27,9 +24,7 @@ else()
     include(CMake/generate/game.cmake)
 endif()
 
-project(${PROJ_NAME} LANGUAGES C CXX CSharp)
-
-set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
+project(${PROJ_NAME} LANGUAGES ${PROJ_LANGUAGES})
 
 option(ENABLE_NETWORKING "Includes the network engine in game build." ON)
 if(${ENABLE_NETWORKING})
@@ -66,7 +61,6 @@ else()
     add_compile_definitions("CONTENT_PATH=\"${CMAKE_SOURCE_DIR}\"")
 endif()
 
-
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Core)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Audio)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/AssetSystem)
@@ -79,7 +73,12 @@ add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Networking)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/Modules/Serialization)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/EclipsedEngine)
 add_subdirectory(${ECL_ENGINE_DIR}/Source/EclipsedEntry)
-add_subdirectory(${ECL_ENGINE_DIR}/Source/Editor)
+
+if(BUILD_EDITOR)
+    add_subdirectory(${ECL_ENGINE_DIR}/Source/Editor)
+else()
+    add_subdirectory("${GAME_PROJECT_DIR}" "${CMAKE_BINARY_DIR}/Game")
+endif()
 
 file(GLOB SUBDIRS LIST_DIRECTORIES true
     "${CMAKE_CURRENT_SOURCE_DIR}/Source/Plugins/*"
@@ -91,36 +90,41 @@ foreach(DIR ${SUBDIRS})
         string(REPLACE "-" "_" DIR_NAME "${DIR_NAME}")
 
         add_subdirectory("${DIR}")
-  
-        add_dependencies(Editor ${DIR_NAME})
+
+        if(BUILD_EDITOR)
+            add_dependencies(Editor ${DIR_NAME})
+        endif()
     endif()
 endforeach()
 
 
 
+if(BUILD_EDITOR)
+    file(GLOB SUBDIRS LIST_DIRECTORIES true
+        "${CMAKE_CURRENT_SOURCE_DIR}/Source/Tools/*"
+    )
 
-# Load tools
-file(GLOB SUBDIRS LIST_DIRECTORIES true
-    "${CMAKE_CURRENT_SOURCE_DIR}/Source/Tools/*"
-)
+    foreach(DIR ${SUBDIRS})
+        if(IS_DIRECTORY "${DIR}")
+            get_filename_component(DIR_NAME "${DIR}" NAME)
+            string(REPLACE "-" "_" DIR_NAME "${DIR_NAME}")
 
-foreach(DIR ${SUBDIRS})
-    if(IS_DIRECTORY "${DIR}")
-        get_filename_component(DIR_NAME "${DIR}" NAME)
-        string(REPLACE "-" "_" DIR_NAME "${DIR_NAME}")
+            add_subdirectory("${DIR}")
 
-        add_subdirectory("${DIR}")
-  
-        add_dependencies(Editor ${DIR_NAME})
-    endif()
-endforeach()
+            add_dependencies(Editor ${DIR_NAME})
+        endif()
+    endforeach()
 
-
-
-set_property(
-    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    PROPERTY VS_STARTUP_PROJECT Editor
-)
+    set_property(
+        DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        PROPERTY VS_STARTUP_PROJECT Editor
+    )
+else()
+    set_property(
+        DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        PROPERTY VS_STARTUP_PROJECT ${GAME_NAME}
+    )
+endif()
 
 # foreach(_tgt ALL_BUILD ZERO_CHECK)
 #     if(TARGET ${_tgt})
@@ -149,5 +153,7 @@ if(CMAKE_GENERATOR MATCHES "Visual Studio")
         "IntDir=${CMAKE_BINARY_DIR}/Intermediate/$(MSBuildProjectName)/$(Platform)/$(Configuration)/"
     )
 endif()
-include(CMake/packaging.cmake)
-InstallCMakePackage()
+if(BUILD_EDITOR)
+    include(CMake/packaging.cmake)
+    InstallCMakePackage()
+endif()
