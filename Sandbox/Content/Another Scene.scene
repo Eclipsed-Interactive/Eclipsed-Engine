@@ -1,0 +1,47 @@
+{
+    "name": "Another Scene",
+    "id": "57b8458aed9c82888088b100f304d4d4",
+    "gameobjects": [
+        {
+            "id": "49269a18b2c34cb2e262b7cca5d0a525",
+            "name": "New Sprite",
+            "parent": "",
+            "static": false,
+            "enabled": true
+        }
+    ],
+    "components": {
+        "Transform2D": [
+            {
+                "owner": "49269a18b2c34cb2e262b7cca5d0a525",
+                "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "rotation": 0.0,
+                "scale": {
+                    "x": 20.0,
+                    "y": 20.0
+                }
+            }
+        ],
+        "SpriteRenderer2D": [
+            {
+                "owner": "49269a18b2c34cb2e262b7cca5d0a525",
+                "myColor": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                },
+                "myMaterial": "9d7428a3dd999e836c610f2324708218",
+                "mySprite": "",
+                "myMirror": {
+                    "x": false,
+                    "y": false
+                },
+                "zIndex": 0
+            }
+        ]
+    }
+}

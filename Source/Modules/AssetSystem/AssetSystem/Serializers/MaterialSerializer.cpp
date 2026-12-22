@@ -13,11 +13,8 @@ using namespace Eclipse;
 
 rapidjson::Value MaterialToJson(const Material& v, rapidjson::Document::AllocatorType& allocator)
 {
-	rapidjson::Value obj(rapidjson::kObjectType);
-	const std::string guid = v.IsReady() ? v.GetGUID().ToString() : "";
-	obj.AddMember("guid", rapidjson::Value(guid.c_str(), guid.size(), allocator), allocator);
-
-	return obj;
+    const std::string guid = v.IsReady() ? v.GetGUID().ToString() : "";
+	return rapidjson::Value(guid.c_str(), guid.size(), allocator);
 }
 
 void JsonToMaterial(void* v, const rapidjson::Value& sv)
@@ -25,10 +22,15 @@ void JsonToMaterial(void* v, const rapidjson::Value& sv)
     Material* clip = static_cast<Material*>(v);
     *clip = Material();
 
-    if (!sv.IsObject() || !sv.HasMember("guid") || !sv["guid"].IsString())
-        return;
+    const rapidjson::Value* str = nullptr;
+    if (sv.IsString())
+        str = &sv;
+    else if (sv.IsObject() && sv.HasMember("guid") && sv["guid"].IsString())
+        str = &sv["guid"];
+    else return;
 
-    const std::string guidStr(sv["guid"].GetString(), sv["guid"].GetStringLength());
+
+    const std::string guidStr(str->GetString(), str->GetStringLength());
     if (guidStr.size() != 32) 
         return; 
 

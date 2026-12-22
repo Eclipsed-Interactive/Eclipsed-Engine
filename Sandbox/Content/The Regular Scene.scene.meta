@@ -4,6 +4,6 @@
     "path": "game:///NewScene.scene",
     "type": 0,
     "data": {
-        "storage": "external"
+        "storage": "embedded"
     }
 }

@@ -1,16 +1,117 @@
 {
     "name": "The Regular Scene",
     "id": "a2eafd27ffe1761b0ab204adbf159333",
-    "objects": [
-        "ad27086ce5840b3117f3cddedd2f7b82",
-        "d1788b6f67fd475bb85cd1e4e5123c72",
-        "515aa0f946cbbeae8c4b594c2ad735fc",
-        "161b11861b5a8b7d24d0d0a8b229d284",
-        "057ef8279fbba136be3b15e318865378",
-        "31a7a4b13e5561acd537e5c5b2978d59",
-        "4165c03fe136ff943d6b4bca1e73a446",
-        "85d665befb7362df2afc08d6f034bd2e",
-        "0868482a00cb545557e22afb99c59108",
-        "7d96209f0f78cc679ad131711c305286"
-    ]
+    "gameobjects": [
+        {
+            "id": "c9bb97055a4cc41ac47d8cb0ea01348b",
+            "name": "1",
+            "parent": "",
+            "static": false,
+            "enabled": true
+        },
+        {
+            "id": "e883cbe52fc9a83a35cd1d3cd840ce95",
+            "name": "2",
+            "parent": "c9bb97055a4cc41ac47d8cb0ea01348b",
+            "static": false,
+            "enabled": true
+        },
+        {
+            "id": "41dd8c1ba42746a3b6b7fb74ce085a68",
+            "name": "3",
+            "parent": "e883cbe52fc9a83a35cd1d3cd840ce95",
+            "static": false,
+            "enabled": true
+        }
+    ],
+    "components": {
+        "Transform2D": [
+            {
+                "owner": "c9bb97055a4cc41ac47d8cb0ea01348b",
+                "position": {
+                    "x": -0.08080809563398361,
+                    "y": -0.06565658003091812
+                },
+                "rotation": 0.0,
+                "scale": {
+                    "x": 200.0,
+                    "y": 100.0
+                }
+            },
+            {
+                "owner": "e883cbe52fc9a83a35cd1d3cd840ce95",
+                "position": {
+                    "x": 1.3888887166976929,
+                    "y": 0.2878788411617279
+                },
+                "rotation": 0.0,
+                "scale": {
+                    "x": 0.10000000149011612,
+                    "y": 0.20000000298023224
+                }
+            },
+            {
+                "owner": "41dd8c1ba42746a3b6b7fb74ce085a68",
+                "position": {
+                    "x": -2.555555582046509,
+                    "y": 0.5151512622833252
+                },
+                "rotation": 0.0,
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                }
+            }
+        ],
+        "SpriteRenderer2D": [
+            {
+                "owner": "c9bb97055a4cc41ac47d8cb0ea01348b",
+                "myColor": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                },
+                "myMaterial": "9b0028c47f36af12d072d1c7cfd74d53",
+                "mySprite": "",
+                "myMirror": {
+                    "x": false,
+                    "y": false
+                },
+                "zIndex": 0
+            },
+            {
+                "owner": "e883cbe52fc9a83a35cd1d3cd840ce95",
+                "myColor": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                },
+                "myMaterial": "9d7428a3dd999e836c610f2324708218",
+                "mySprite": "",
+                "myMirror": {
+                    "x": false,
+                    "y": false
+                },
+                "zIndex": 0
+            },
+            {
+                "owner": "41dd8c1ba42746a3b6b7fb74ce085a68",
+                "myColor": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                },
+                "myMaterial": "9d7428a3dd999e836c610f2324708218",
+                "mySprite": "",
+                "myMirror": {
+                    "x": false,
+                    "y": false
+                },
+                "zIndex": 0
+            }
+        ]
+    }
 }

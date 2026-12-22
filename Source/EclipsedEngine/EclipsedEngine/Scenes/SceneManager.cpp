@@ -1,6 +1,8 @@
 #include "SceneManager.h"
 
 #include "AssetSystem/Assets/Types/Scene.h"
+#include <AssetSystem/SourceRegistry.h>
+#include <AssetSystem/MetaData/SceneMeta.h>
 #include "Core/MainSingleton.h"
 
 #include "SceneSerializer.h"
@@ -26,7 +28,8 @@ namespace Eclipse
 {
 	std::string SceneManager::CaptureSnapshot()
 	{
-		return SceneSerializer::SaveScene();
+		//return SceneSerializer::SaveScene();
+		return "";
 	}
 
 	void SceneManager::RestoreSnapshot(const std::string& snapshot)
@@ -35,7 +38,7 @@ namespace Eclipse
 
 		PhysicsEngine::InitWorld();
 
-		SceneSerializer::LoadSnapshot(snapshot);
+		//SceneSerializer::LoadSnapshot(snapshot);
 	}
 
 	void SceneManager::UnloadActive()
@@ -68,6 +71,12 @@ namespace Eclipse
 		Load(scene);
 	}
 
+	void SceneManager::SaveExternal()
+	{
+
+
+	}
+
 	void SceneManager::SaveActive()
 	{
 		using namespace rapidjson;
@@ -75,8 +84,28 @@ namespace Eclipse
 		if (!ActiveScene.IsReady())
 			return;
 
-		const SerializedScene scene = SceneSerializer::Serialize(ActiveScene.GetGUID(), true);
-	
+		AssetSystem::AssetMeta* meta = AssetSystem::SourceRegistry::TryGetMeta(ActiveScene.GetGUID());
+		AssetSystem::SceneMeta* sceneMeta = reinterpret_cast<AssetSystem::SceneMeta*>(meta);
+
+		std::string scene = "";
+		if (sceneMeta->isEmbedded)
+		{
+			scene = SceneSerializer::SerializeEmbedded(ActiveScene.GetGUID(), true);
+		}
+		else
+		{
+			std::filesystem::path objectsPath = PathManager::GetExternalAssetsPath() / "Scenes" / sceneMeta->SourcePath().stem().string();
+			std::filesystem::remove_all(objectsPath);
+			std::filesystem::create_directories(objectsPath);
+
+			auto onObject = [objectsPath](std::string_view json, const GameObject* gameobject) {
+				std::ofstream file(objectsPath / gameobject->GetGUID().ToString(), std::ios::binary);
+				file << json;
+				};
+
+			scene = SceneSerializer::SerializeExternal(ActiveScene.GetGUID(), onObject, true);
+		}
+
 		std::filesystem::path path;
 		if (!Assets::TryGetFull(ActiveScene.GetGUID(), path))
 		{
@@ -85,76 +114,61 @@ namespace Eclipse
 
 		onSceneChangeCallback(ActiveScene.GetGUID());
 
-
-
-		//ActiveScene.dataPtr->sourceBlob = scene.manifest;
-
-		const std::string filename = path.filename().stem().string();
-		std::filesystem::create_directories(PathManager::GetExternalAssetsPath() / "Scenes" / filename);
-
-		for (auto& obj : scene.objects)
-		{
-			std::ofstream sceneObj(PathManager::GetExternalAssetsPath() / "Scenes" / filename / obj.guid.ToString(), std::ios::binary);
-			sceneObj << obj.json;
-		}
-
-
 		std::ofstream file(path, std::ios::binary);
 		if (!file)
 		{
 			throw std::runtime_error("The file failed to open.");
 		}
 
-		file << scene.manifest;
+		file << scene;
 		file.close();
 	}
 
 
 	void SceneManager::Load(const char* path)
 	{
-//		std::filesystem::path fullpath = "";
-//
-//		if (std::filesystem::exists(path))
-//		{
-//			fullpath = path;
-//		}
-//		else
-//		{
-//			fullpath = PathManager::GetAssetsPath() / path;
-//			fullpath.replace_extension(".scene");
-//		}
-//
-//		UnloadActive();
-//		SetActiveSceneType(SceneType::World);
-//		PhysicsEngine::InitWorld();
-//
-//		Assets::AssetDatabase& database = MainSingleton::GetInstance<Assets::AssetDatabase>();
-//		const GUID guid = database.GetGUIDFromFullPath(fullpath);
-//		ActiveScene = Assets::AssetManager::Load<Assets::Scene>(guid);
-//		onSceneChangeCallback(guid);
-//
-//		SceneSerializer::LoadScene(ActiveScene);
-//
-//#ifdef ECL_EDITOR
-//		MarkClean();
-//#endif
+		std::filesystem::path fullpath = "";
+
+		if (std::filesystem::exists(path))
+		{
+			fullpath = path;
+		}
+		else
+		{
+			fullpath = PathManager::GetAssetsPath() / path;
+			fullpath.replace_extension(".scene");
+		}
+
+		UnloadActive();
+		SetActiveSceneType(SceneType::World);
+		PhysicsEngine::InitWorld();
+		//
+		//		Assets::AssetDatabase& database = MainSingleton::GetInstance<Assets::AssetDatabase>();
+		//		const GUID guid = database.GetGUIDFromFullPath(fullpath);
+				//ActiveScene = Assets::AssetManager::Load<Assets::Scene>(guid);
+		//		onSceneChangeCallback(guid);
+		//
+		//		SceneSerializer::LoadScene(ActiveScene);
+		//
+		//#ifdef ECL_EDITOR
+		//		MarkClean();
+		//#endif
 	}
 
 	void SceneManager::Load(Scene scene)
 	{
+		UnloadActive();
+		SetActiveSceneType(SceneType::World);
+		PhysicsEngine::InitWorld();
 
-//		UnloadActive();
-//		SetActiveSceneType(SceneType::World);
-//		PhysicsEngine::InitWorld();
-//
-//		onSceneChangeCallback(scene.GetAssetID());
-//
-//		ActiveScene = scene;
-//		SceneSerializer::LoadScene(ActiveScene);
-//
-//#ifdef ECL_EDITOR
-//		MarkClean();
-//#endif
+		onSceneChangeCallback(scene.GetGUID());
+
+		ActiveScene = scene;
+		SceneSerializer::Load(ActiveScene);
+
+#ifdef ECL_EDITOR
+		MarkClean();
+#endif
 	}
 
 	void SceneManager::Load(GUID guid)
@@ -170,13 +184,13 @@ namespace Eclipse
 			onSceneChangeCallback(guid);
 			ActiveScene = scene;
 
-			SceneSerializer::LoadScene(ActiveScene);
+			SceneSerializer::Load(ActiveScene);
 
 #ifdef ECL_EDITOR
 			MarkClean();
 #endif
 		}
-		catch(...)
+		catch (...)
 		{
 			// Scene dont exist.
 		}

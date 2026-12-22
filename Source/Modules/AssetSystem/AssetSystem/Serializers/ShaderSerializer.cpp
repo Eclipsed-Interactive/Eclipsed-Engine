@@ -13,11 +13,8 @@ using namespace Eclipse;
 
 rapidjson::Value ShaderToJson(const Shader& v, rapidjson::Document::AllocatorType& allocator)
 {
-	rapidjson::Value obj(rapidjson::kObjectType);
-	const std::string guid = v.IsReady() ? v.GetGUID().ToString() : "";
-	obj.AddMember("guid", rapidjson::Value(guid.c_str(), guid.size(), allocator), allocator);
-
-	return obj;
+    const std::string guid = v.IsReady() ? v.GetGUID().ToString() : "";
+    return rapidjson::Value(guid.c_str(), guid.size(), allocator);
 }
 
 void JsonToShader(void* v, const rapidjson::Value& sv)
@@ -25,12 +22,17 @@ void JsonToShader(void* v, const rapidjson::Value& sv)
     Shader* clip = static_cast<Shader*>(v);
     *clip = Shader();
 
-    if (!sv.IsObject() || !sv.HasMember("guid") || !sv["guid"].IsString())
-        return;
+    const rapidjson::Value* str = nullptr;
+    if (sv.IsString())
+        str = &sv;
+    else if (sv.IsObject() && sv.HasMember("guid") && sv["guid"].IsString())
+        str = &sv["guid"];
+    else return;
 
-    const std::string guidStr(sv["guid"].GetString(), sv["guid"].GetStringLength());
-    if (guidStr.size() != 32) 
-        return; 
+
+    const std::string guidStr(str->GetString(), str->GetStringLength());
+    if (guidStr.size() != 32)
+        return;
 
     try
     {
