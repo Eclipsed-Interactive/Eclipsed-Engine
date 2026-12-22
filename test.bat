@@ -1,3 +1,3 @@
-cmake --preset editor --fresh
+cmake --preset game --fresh
 
 pause

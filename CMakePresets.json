@@ -20,10 +20,22 @@
         "USE_SANDBOX":  { "type": "BOOL", "value": "ON" },
         "ECL_LIBRARY_TYPE":  { "type": "STRING", "value": "SHARED" }
       }
+    },
+    {
+      "name": "game",
+      "displayName": "Game",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/Temp/GameBinary",
+      "cacheVariables": {
+        "BUILD_EDITOR": { "type": "BOOL", "value": "OFF" },
+        "USE_SANDBOX":  { "type": "BOOL", "value": "OFF" },
+        "ECL_LIBRARY_TYPE":  { "type": "STRING", "value": "STATIC" }
+      }
     }
   ],
 
   "buildPresets": [
-    { "name": "editor-debug", "configurePreset": "editor", "configuration": "Debug" }
+    { "name": "editor-debug", "configurePreset": "editor", "configuration": "Debug" },
+    { "name": "game-debug", "configurePreset": "game", "configuration": "Debug" }
   ]
 }

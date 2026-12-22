@@ -86,6 +86,9 @@ namespace Eclipse
 		AssetSystem::AssetMeta* meta = AssetSystem::SourceRegistry::TryGetMeta(ActiveScene.GetGUID());
 		AssetSystem::SceneMeta* sceneMeta = reinterpret_cast<AssetSystem::SceneMeta*>(meta);
 
+		std::filesystem::path objectsPath = PathManager::GetExternalAssetsPath() / "Scenes" / sceneMeta->SourcePath().stem().string();
+		std::filesystem::remove_all(objectsPath);
+
 		std::string scene = "";
 		if (sceneMeta->isEmbedded)
 		{
@@ -93,8 +96,6 @@ namespace Eclipse
 		}
 		else
 		{
-			std::filesystem::path objectsPath = PathManager::GetExternalAssetsPath() / "Scenes" / sceneMeta->SourcePath().stem().string();
-			std::filesystem::remove_all(objectsPath);
 			std::filesystem::create_directories(objectsPath);
 
 			auto onObject = [objectsPath](std::string_view json, const GameObject* gameobject) {
